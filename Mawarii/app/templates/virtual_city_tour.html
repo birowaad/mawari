@@ -28,10 +28,10 @@
         </div>
         <div class="card-body p-0">
             <div id="modelViewerContainer" style="height: 450px; background: #1a1a1a;">
-                <!-- Qasr al-Farid 3D Model -->
+                <!-- Default model: AlUla oasis (until a site is chosen) -->
                 <model-viewer
                     id="mainViewer"
-                    src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/DamagedHelmet/glTF/DamagedHelmet.gltf"
+                    src="/static/models/opt/osais.glb"
                     ar
                     ar-modes="webxr scene-viewer quick-look"
                     camera-controls
@@ -255,7 +255,6 @@
     </div>
 </div>
 
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
 <script>
     let currentLang = '{{ current_lang }}';
@@ -319,17 +318,23 @@
             return;
         }
         
-        // Update viewer with Qasr al-Farid 3D model when exploring any site
+        // Show the real model for this site (no placeholder models)
+        const SITE_MODELS = {
+            1: { kind: 'sketchfab', url: '9b18367aac28420bbc066d65e73b9acd' },
+            6: { kind: 'glb', url: '/static/models/opt/osais.glb' }
+        };
         const container = document.getElementById('modelViewerContainer');
-        container.innerHTML = `<model-viewer 
-            src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/DamagedHelmet/glTF/DamagedHelmet.gltf"
-            ar 
-            ar-modes="webxr scene-viewer quick-look" 
-            camera-controls 
-            auto-rotate 
-            style="width:100%; height:450px; background: #2a2a2a;">
-            <button slot="ar-button" style="background: #DAA520; border: none; color: white; padding: 10px 20px; border-radius: 30px;">🕶️ ${currentLang === 'en' ? 'View in AR' : 'عرض بالواقع المعزز'}</button>
-        </model-viewer>`;
+        const m = SITE_MODELS[id];
+        if (!m) {
+            container.innerHTML = `<div class="d-flex align-items-center justify-content-center text-white" style="height:450px;background:#2a2a2a;">
+                ${currentLang === 'en' ? '3D model for this site is being prepared.' : 'المجسم ثلاثي الأبعاد لهذا الموقع قيد الإعداد.'}</div>`;
+        } else if (m.kind === 'sketchfab') {
+            container.innerHTML = `<iframe src="https://sketchfab.com/models/${m.url}/embed?ui_ar=1" allow="autoplay; fullscreen; xr-spatial-tracking" style="width:100%;height:450px;border:0"></iframe>`;
+        } else {
+            container.innerHTML = `<model-viewer src="${m.url}" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate style="width:100%; height:450px; background: #2a2a2a;">
+                <button slot="ar-button" style="background: #DAA520; border: none; color: white; padding: 10px 20px; border-radius: 30px;">🕶️ ${currentLang === 'en' ? 'View in AR' : 'عرض بالواقع المعزز'}</button>
+            </model-viewer>`;
+        }
         
         userPoints += points;
         completedSites.push(id);

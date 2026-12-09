@@ -1,0 +1,839 @@
+[
+ {
+  "id": "qasr_al_farid.intro",
+  "model_id": "qasr_al_farid",
+  "model_name": "Qasr al-Farid",
+  "model_name_ar": "قصر الفريد",
+  "model_kind": "sketchfab",
+  "model_url": "9b18367aac28420bbc066d65e73b9acd",
+  "title": "Qasr al-Farid: Introduction",
+  "title_ar": "قصر الفريد: مقدمة",
+  "media": "audio",
+  "depth": 1,
+  "duration_sec": 60,
+  "points": 10,
+  "topics": {
+   "nabataean": 1,
+   "architecture": 0.9,
+   "history": 0.6,
+   "epigraphy": 0.3
+  },
+  "text_en": "Qasr al-Farid ('the Lonely Castle') is a monumental Nabataean tomb at Hegra, Saudi Arabia's first UNESCO World Heritage Site (inscribed 2008). It was carved from a single sandstone outcrop in the 1st century CE.",
+  "text_ar": "قصر الفريد مقبرة نبطية ضخمة في الحِجر، أول موقع سعودي يُدرج في قائمة التراث العالمي لليونسكو (عام 2008). نُحت في كتلة صخرية رملية واحدة في القرن الأول الميلادي."
+ },
+ {
+  "id": "qasr_al_farid.hotspots",
+  "model_id": "qasr_al_farid",
+  "model_name": "Qasr al-Farid",
+  "model_name_ar": "قصر الفريد",
+  "model_kind": "sketchfab",
+  "model_url": "9b18367aac28420bbc066d65e73b9acd",
+  "title": "Qasr al-Farid: Explore the details",
+  "title_ar": "قصر الفريد: استكشف التفاصيل",
+  "media": "hotspot3d",
+  "depth": 2,
+  "duration_sec": 120,
+  "points": 20,
+  "topics": {
+   "nabataean": 1,
+   "architecture": 0.9,
+   "history": 0.6,
+   "epigraphy": 0.3
+  },
+  "hotspots": [
+   {
+    "label_en": "Crow-step crown",
+    "label_ar": "التاج المدرّج",
+    "text_en": "Stepped decoration typical of Nabataean tomb façades.",
+    "text_ar": "زخرفة مدرّجة تميّز واجهات المقابر النبطية."
+   },
+   {
+    "label_en": "Four pilasters",
+    "label_ar": "الأعمدة الأربعة",
+    "text_en": "Four pilasters – most Hegra tombs have only two.",
+    "text_ar": "أربعة أعمدة جدارية، ومعظم مقابر الحِجر لها عمودان فقط."
+   },
+   {
+    "label_en": "Unfinished base",
+    "label_ar": "القاعدة غير المكتملة",
+    "text_en": "Rough lower section: evidence that carving went top-down.",
+    "text_ar": "الجزء السفلي الخشن دليل على النحت من الأعلى إلى الأسفل."
+   }
+  ]
+ },
+ {
+  "id": "qasr_al_farid.deep",
+  "model_id": "qasr_al_farid",
+  "model_name": "Qasr al-Farid",
+  "model_name_ar": "قصر الفريد",
+  "model_kind": "sketchfab",
+  "model_url": "9b18367aac28420bbc066d65e73b9acd",
+  "title": "Qasr al-Farid: In depth",
+  "title_ar": "قصر الفريد: بالتفصيل",
+  "media": "text",
+  "depth": 3,
+  "duration_sec": 150,
+  "points": 30,
+  "topics": {
+   "nabataean": 1,
+   "architecture": 0.9,
+   "history": 0.6,
+   "epigraphy": 0.3
+  },
+  "text_en": "Nabataean carvers worked from the top of the rock downwards. Qasr al-Farid was never finished: its lower façade still shows rough chisel marks, which reveals this top-down method. Unusually, its façade has four pilasters, while most Hegra tombs have two. Hegra was the Nabataeans' main southern city after Petra and holds more than 100 monumental tombs.",
+  "text_ar": "كان النحّاتون الأنباط يعملون من أعلى الصخرة إلى أسفلها. لم يكتمل قصر الفريد؛ فالجزء السفلي من واجهته ما زال يحمل آثار الإزميل الخشنة، وهذا يكشف طريقة النحت من الأعلى إلى الأسفل. وتتميز واجهته بأربعة أعمدة جدارية، بينما تحمل معظم مقابر الحِجر عمودين فقط. كانت الحِجر المدينة الجنوبية الرئيسة للأنباط بعد البتراء، وتضم أكثر من 100 مقبرة ضخمة."
+ },
+ {
+  "id": "qasr_al_farid.quiz",
+  "model_id": "qasr_al_farid",
+  "model_name": "Qasr al-Farid",
+  "model_name_ar": "قصر الفريد",
+  "model_kind": "sketchfab",
+  "model_url": "9b18367aac28420bbc066d65e73b9acd",
+  "title": "Qasr al-Farid: Quick quiz",
+  "title_ar": "قصر الفريد: اختبار سريع",
+  "media": "quiz",
+  "depth": 2,
+  "duration_sec": 60,
+  "points": 20,
+  "topics": {
+   "nabataean": 1,
+   "architecture": 0.9,
+   "history": 0.6,
+   "epigraphy": 0.3
+  },
+  "quiz": {
+   "q_en": "Why is the lower part of Qasr al-Farid rough?",
+   "q_ar": "لماذا الجزء السفلي من قصر الفريد خشن؟",
+   "options": [
+    {
+     "en": "The tomb was never finished",
+     "ar": "لم يكتمل نحت المقبرة"
+    },
+    {
+     "en": "It was damaged by floods",
+     "ar": "تضرر بالسيول"
+    },
+    {
+     "en": "It was built from bricks",
+     "ar": "بُني من الطوب"
+    }
+   ],
+   "answer": 0
+  }
+ },
+ {
+  "id": "ancient_pottery.intro",
+  "model_id": "ancient_pottery",
+  "model_name": "Nabataean Pottery",
+  "model_name_ar": "الفخار النبطي",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/ancient_pottery_set.glb",
+  "title": "Nabataean Pottery: Introduction",
+  "title_ar": "الفخار النبطي: مقدمة",
+  "media": "audio",
+  "depth": 1,
+  "duration_sec": 60,
+  "points": 10,
+  "topics": {
+   "artifacts": 1,
+   "nabataean": 0.8,
+   "daily_life": 0.5
+  },
+  "text_en": "The Nabataeans were famous for very thin-walled fine pottery, often called 'eggshell ware', produced mainly between the 1st century BCE and the 1st century CE.",
+  "text_ar": "اشتهر الأنباط بفخار رقيق الجدران جدًا يُسمّى أحيانًا «فخار قشر البيض»، وأُنتج غالبًا بين القرن الأول قبل الميلاد والقرن الأول الميلادي."
+ },
+ {
+  "id": "ancient_pottery.hotspots",
+  "model_id": "ancient_pottery",
+  "model_name": "Nabataean Pottery",
+  "model_name_ar": "الفخار النبطي",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/ancient_pottery_set.glb",
+  "title": "Nabataean Pottery: Explore the details",
+  "title_ar": "الفخار النبطي: استكشف التفاصيل",
+  "media": "hotspot3d",
+  "depth": 2,
+  "duration_sec": 120,
+  "points": 20,
+  "topics": {
+   "artifacts": 1,
+   "nabataean": 0.8,
+   "daily_life": 0.5
+  },
+  "hotspots": [
+   {
+    "label_en": "Thin wall",
+    "label_ar": "الجدار الرقيق",
+    "text_en": "Walls only a few millimetres thick.",
+    "text_ar": "جدران بسماكة بضعة مليمترات فقط."
+   },
+   {
+    "label_en": "Plant motifs",
+    "label_ar": "الزخارف النباتية",
+    "text_en": "Painted leaves and palmettes.",
+    "text_ar": "أوراق وسعف نخيل مرسومة."
+   },
+   {
+    "label_en": "Wheel marks",
+    "label_ar": "آثار العجلة",
+    "text_en": "Made on a fast potter's wheel.",
+    "text_ar": "صُنع على عجلة خزّاف سريعة."
+   }
+  ]
+ },
+ {
+  "id": "ancient_pottery.deep",
+  "model_id": "ancient_pottery",
+  "model_name": "Nabataean Pottery",
+  "model_name_ar": "الفخار النبطي",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/ancient_pottery_set.glb",
+  "title": "Nabataean Pottery: In depth",
+  "title_ar": "الفخار النبطي: بالتفصيل",
+  "media": "text",
+  "depth": 3,
+  "duration_sec": 150,
+  "points": 30,
+  "topics": {
+   "artifacts": 1,
+   "nabataean": 0.8,
+   "daily_life": 0.5
+  },
+  "text_en": "Nabataean fine ware was thrown on a fast potter's wheel, which allowed walls only a few millimetres thick. Bowls were painted with dark plant motifs such as leaves and palmettes on a reddish background. Because the style is so distinctive, archaeologists use these sherds to date layers at sites across the Nabataean world, including Hegra.",
+  "text_ar": "صُنع الفخار النبطي الرقيق على عجلة خزّاف سريعة، مما سمح بجدران لا يتجاوز سمكها بضعة مليمترات. وزُيّنت الأواني برسوم نباتية داكنة مثل الأوراق وسعف النخيل على خلفية حمراء. ولأن هذا الطراز مميز جدًا، يستخدم علماء الآثار كِسَره لتأريخ الطبقات في مواقع العالم النبطي ومنها الحِجر."
+ },
+ {
+  "id": "ancient_pottery.quiz",
+  "model_id": "ancient_pottery",
+  "model_name": "Nabataean Pottery",
+  "model_name_ar": "الفخار النبطي",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/ancient_pottery_set.glb",
+  "title": "Nabataean Pottery: Quick quiz",
+  "title_ar": "الفخار النبطي: اختبار سريع",
+  "media": "quiz",
+  "depth": 2,
+  "duration_sec": 60,
+  "points": 20,
+  "topics": {
+   "artifacts": 1,
+   "nabataean": 0.8,
+   "daily_life": 0.5
+  },
+  "quiz": {
+   "q_en": "How do archaeologists use Nabataean fine-ware sherds?",
+   "q_ar": "كيف يستخدم علماء الآثار كِسَر الفخار النبطي؟",
+   "options": [
+    {
+     "en": "To date archaeological layers",
+     "ar": "لتأريخ الطبقات الأثرية"
+    },
+    {
+     "en": "To build walls",
+     "ar": "لبناء الجدران"
+    },
+    {
+     "en": "As coins",
+     "ar": "كعملة نقدية"
+    }
+   ],
+   "answer": 0
+  }
+ },
+ {
+  "id": "roman_oil_lamp.intro",
+  "model_id": "roman_oil_lamp",
+  "model_name": "Roman-period Oil Lamp",
+  "model_name_ar": "سراج زيتي من العصر الروماني",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/roman_oil_lamp_tarraco.glb",
+  "title": "Roman-period Oil Lamp: Introduction",
+  "title_ar": "سراج زيتي من العصر الروماني: مقدمة",
+  "media": "audio",
+  "depth": 1,
+  "duration_sec": 60,
+  "points": 10,
+  "topics": {
+   "artifacts": 1,
+   "daily_life": 0.7,
+   "history": 0.4
+  },
+  "text_en": "This scanned lamp comes from Tarraco (modern Tarragona, Spain). Lamps of this kind were used across the Roman world, including by the Nabataeans after Rome annexed their kingdom in 106 CE.",
+  "text_ar": "هذا السراج الممسوح ضوئيًا من مدينة تاراكو (طراغونة في إسبانيا حاليًا). استُخدمت سُرج من هذا النوع في أرجاء العالم الروماني، ومنها مناطق الأنباط بعد أن ضمّت روما مملكتهم عام 106م."
+ },
+ {
+  "id": "roman_oil_lamp.hotspots",
+  "model_id": "roman_oil_lamp",
+  "model_name": "Roman-period Oil Lamp",
+  "model_name_ar": "سراج زيتي من العصر الروماني",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/roman_oil_lamp_tarraco.glb",
+  "title": "Roman-period Oil Lamp: Explore the details",
+  "title_ar": "سراج زيتي من العصر الروماني: استكشف التفاصيل",
+  "media": "hotspot3d",
+  "depth": 2,
+  "duration_sec": 120,
+  "points": 20,
+  "topics": {
+   "artifacts": 1,
+   "daily_life": 0.7,
+   "history": 0.4
+  },
+  "hotspots": [
+   {
+    "label_en": "Nozzle",
+    "label_ar": "المِصبّ",
+    "text_en": "The wick sat here and burned olive oil.",
+    "text_ar": "هنا يوضع الفتيل الذي يحرق زيت الزيتون."
+   },
+   {
+    "label_en": "Discus",
+    "label_ar": "القرص",
+    "text_en": "Decorated top with the filling hole.",
+    "text_ar": "السطح المزخرف وفيه فتحة التعبئة."
+   },
+   {
+    "label_en": "Mould seam",
+    "label_ar": "خط القالب",
+    "text_en": "Evidence of two-part mould production.",
+    "text_ar": "دليل على الصنع بقالب من جزأين."
+   }
+  ]
+ },
+ {
+  "id": "roman_oil_lamp.deep",
+  "model_id": "roman_oil_lamp",
+  "model_name": "Roman-period Oil Lamp",
+  "model_name_ar": "سراج زيتي من العصر الروماني",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/roman_oil_lamp_tarraco.glb",
+  "title": "Roman-period Oil Lamp: In depth",
+  "title_ar": "سراج زيتي من العصر الروماني: بالتفصيل",
+  "media": "text",
+  "depth": 3,
+  "duration_sec": 150,
+  "points": 30,
+  "topics": {
+   "artifacts": 1,
+   "daily_life": 0.7,
+   "history": 0.4
+  },
+  "text_en": "Oil lamps burned olive oil through a fibre wick placed in the nozzle. Most were made in two-part moulds, so the same design could be produced in large numbers. The round top (discus) often carried images, and the filling hole was in its centre.",
+  "text_ar": "كانت السُرج تحرق زيت الزيتون عبر فتيل من الألياف يوضع في المِصبّ (الفوهة). وصُنع معظمها في قوالب من جزأين، فأمكن إنتاج التصميم نفسه بأعداد كبيرة. وكان القرص العلوي يحمل صورًا في الغالب، وفي وسطه فتحة التعبئة."
+ },
+ {
+  "id": "roman_oil_lamp.quiz",
+  "model_id": "roman_oil_lamp",
+  "model_name": "Roman-period Oil Lamp",
+  "model_name_ar": "سراج زيتي من العصر الروماني",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/roman_oil_lamp_tarraco.glb",
+  "title": "Roman-period Oil Lamp: Quick quiz",
+  "title_ar": "سراج زيتي من العصر الروماني: اختبار سريع",
+  "media": "quiz",
+  "depth": 2,
+  "duration_sec": 60,
+  "points": 20,
+  "topics": {
+   "artifacts": 1,
+   "daily_life": 0.7,
+   "history": 0.4
+  },
+  "quiz": {
+   "q_en": "What fuel did these lamps usually burn?",
+   "q_ar": "ما الوقود الذي كانت تحرقه هذه السُرج عادةً؟",
+   "options": [
+    {
+     "en": "Olive oil",
+     "ar": "زيت الزيتون"
+    },
+    {
+     "en": "Charcoal",
+     "ar": "الفحم"
+    },
+    {
+     "en": "Animal fat only",
+     "ar": "الدهن الحيواني فقط"
+    }
+   ],
+   "answer": 0
+  }
+ },
+ {
+  "id": "dallah_coffee.intro",
+  "model_id": "dallah_coffee",
+  "model_name": "Dallah Coffee Pot",
+  "model_name_ar": "الدلّة",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/dallah_arabian_coffee_pot.glb",
+  "title": "Dallah Coffee Pot: Introduction",
+  "title_ar": "الدلّة: مقدمة",
+  "media": "audio",
+  "depth": 1,
+  "duration_sec": 60,
+  "points": 10,
+  "topics": {
+   "culture": 1,
+   "artifacts": 0.6,
+   "daily_life": 0.6
+  },
+  "text_en": "The dallah is the traditional Arabian coffee pot and a symbol of hospitality. Arabic coffee was inscribed on UNESCO's intangible heritage list in 2015, nominated jointly by Saudi Arabia, the UAE, Oman and Qatar.",
+  "text_ar": "الدلّة إبريق القهوة العربية التقليدي ورمز للكرم والضيافة. وأُدرجت القهوة العربية في قائمة التراث الثقافي غير المادي لليونسكو عام 2015 بترشيح مشترك من السعودية والإمارات وعُمان وقطر."
+ },
+ {
+  "id": "dallah_coffee.hotspots",
+  "model_id": "dallah_coffee",
+  "model_name": "Dallah Coffee Pot",
+  "model_name_ar": "الدلّة",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/dallah_arabian_coffee_pot.glb",
+  "title": "Dallah Coffee Pot: Explore the details",
+  "title_ar": "الدلّة: استكشف التفاصيل",
+  "media": "hotspot3d",
+  "depth": 2,
+  "duration_sec": 120,
+  "points": 20,
+  "topics": {
+   "culture": 1,
+   "artifacts": 0.6,
+   "daily_life": 0.6
+  },
+  "hotspots": [
+   {
+    "label_en": "Beak spout",
+    "label_ar": "المِصبّ المنقاري",
+    "text_en": "Long curved spout for controlled pouring.",
+    "text_ar": "مصبّ طويل منحنٍ للتحكم في الصب."
+   },
+   {
+    "label_en": "Lid finial",
+    "label_ar": "قمة الغطاء",
+    "text_en": "Decorative top of the lid.",
+    "text_ar": "الزخرفة أعلى الغطاء."
+   },
+   {
+    "label_en": "Handle",
+    "label_ar": "المقبض",
+    "text_en": "Held by the host while serving.",
+    "text_ar": "يمسكه المضيف أثناء التقديم."
+   }
+  ]
+ },
+ {
+  "id": "dallah_coffee.deep",
+  "model_id": "dallah_coffee",
+  "model_name": "Dallah Coffee Pot",
+  "model_name_ar": "الدلّة",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/dallah_arabian_coffee_pot.glb",
+  "title": "Dallah Coffee Pot: In depth",
+  "title_ar": "الدلّة: بالتفصيل",
+  "media": "text",
+  "depth": 3,
+  "duration_sec": 150,
+  "points": 30,
+  "topics": {
+   "culture": 1,
+   "artifacts": 0.6,
+   "daily_life": 0.6
+  },
+  "text_en": "Coffee is served in small cups, filled only partly so it stays hot and can be refilled. The guest receives the cup with the right hand. Gently shaking the empty cup from side to side tells the host that the guest has had enough.",
+  "text_ar": "تُقدَّم القهوة في فناجين صغيرة لا تُملأ إلا جزئيًا لتبقى ساخنة ويُعاد صبّها. ويتسلّم الضيف الفنجان بيده اليمنى. وهزّ الفنجان الفارغ برفق يمينًا ويسارًا يُخبر المضيف بأن الضيف اكتفى."
+ },
+ {
+  "id": "dallah_coffee.quiz",
+  "model_id": "dallah_coffee",
+  "model_name": "Dallah Coffee Pot",
+  "model_name_ar": "الدلّة",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/dallah_arabian_coffee_pot.glb",
+  "title": "Dallah Coffee Pot: Quick quiz",
+  "title_ar": "الدلّة: اختبار سريع",
+  "media": "quiz",
+  "depth": 2,
+  "duration_sec": 60,
+  "points": 20,
+  "topics": {
+   "culture": 1,
+   "artifacts": 0.6,
+   "daily_life": 0.6
+  },
+  "quiz": {
+   "q_en": "How does a guest signal they have had enough coffee?",
+   "q_ar": "كيف يُعبّر الضيف عن اكتفائه من القهوة؟",
+   "options": [
+    {
+     "en": "By gently shaking the cup",
+     "ar": "بهزّ الفنجان برفق"
+    },
+    {
+     "en": "By turning the cup upside down",
+     "ar": "بقلب الفنجان"
+    },
+    {
+     "en": "By leaving the cup full",
+     "ar": "بترك الفنجان ممتلئًا"
+    }
+   ],
+   "answer": 0
+  }
+ },
+ {
+  "id": "camel.intro",
+  "model_id": "camel",
+  "model_name": "Arabian Camel",
+  "model_name_ar": "الجمل العربي",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/camel.glb",
+  "title": "Arabian Camel: Introduction",
+  "title_ar": "الجمل العربي: مقدمة",
+  "media": "audio",
+  "depth": 1,
+  "duration_sec": 60,
+  "points": 10,
+  "topics": {
+   "nature": 0.8,
+   "culture": 0.6,
+   "history": 0.5
+  },
+  "text_en": "The one-humped dromedary made long-distance desert trade possible. Caravans carrying frankincense and myrrh from southern Arabia passed through the AlUla region on the incense route.",
+  "text_ar": "جعل الجمل العربي ذو السنام الواحد التجارة الصحراوية البعيدة ممكنة. وكانت القوافل المحمّلة باللبان والمرّ من جنوب الجزيرة العربية تمر بمنطقة العلا على طريق البخور."
+ },
+ {
+  "id": "camel.hotspots",
+  "model_id": "camel",
+  "model_name": "Arabian Camel",
+  "model_name_ar": "الجمل العربي",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/camel.glb",
+  "title": "Arabian Camel: Explore the details",
+  "title_ar": "الجمل العربي: استكشف التفاصيل",
+  "media": "hotspot3d",
+  "depth": 2,
+  "duration_sec": 120,
+  "points": 20,
+  "topics": {
+   "nature": 0.8,
+   "culture": 0.6,
+   "history": 0.5
+  },
+  "hotspots": [
+   {
+    "label_en": "Hump",
+    "label_ar": "السنام",
+    "text_en": "Stores fat, not water.",
+    "text_ar": "يخزّن الدهن لا الماء."
+   },
+   {
+    "label_en": "Broad feet",
+    "label_ar": "الخفّ العريض",
+    "text_en": "Wide pads spread weight on sand.",
+    "text_ar": "الخف العريض يوزّع الوزن على الرمال."
+   },
+   {
+    "label_en": "Nostrils",
+    "label_ar": "فتحتا الأنف",
+    "text_en": "Can close against blowing sand.",
+    "text_ar": "يمكن إغلاقهما لصد الرمال."
+   }
+  ]
+ },
+ {
+  "id": "camel.deep",
+  "model_id": "camel",
+  "model_name": "Arabian Camel",
+  "model_name_ar": "الجمل العربي",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/camel.glb",
+  "title": "Arabian Camel: In depth",
+  "title_ar": "الجمل العربي: بالتفصيل",
+  "media": "text",
+  "depth": 3,
+  "duration_sec": 150,
+  "points": 30,
+  "topics": {
+   "nature": 0.8,
+   "culture": 0.6,
+   "history": 0.5
+  },
+  "text_en": "The hump stores fat, not water. Camels can go for days without drinking and then drink large amounts quickly. Control of caravan stations such as Dadan and Hegra brought wealth to the Lihyanite and Nabataean kingdoms, which taxed the passing trade.",
+  "text_ar": "يخزّن السنام الدهن لا الماء. ويستطيع الجمل البقاء أيامًا دون شرب ثم يشرب كميات كبيرة بسرعة. وقد جلبت السيطرة على محطات القوافل مثل دادان والحِجر الثروة للمملكتين اللحيانية والنبطية اللتين فرضتا الضرائب على التجارة العابرة."
+ },
+ {
+  "id": "camel.quiz",
+  "model_id": "camel",
+  "model_name": "Arabian Camel",
+  "model_name_ar": "الجمل العربي",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/camel.glb",
+  "title": "Arabian Camel: Quick quiz",
+  "title_ar": "الجمل العربي: اختبار سريع",
+  "media": "quiz",
+  "depth": 2,
+  "duration_sec": 60,
+  "points": 20,
+  "topics": {
+   "nature": 0.8,
+   "culture": 0.6,
+   "history": 0.5
+  },
+  "quiz": {
+   "q_en": "What does a camel's hump store?",
+   "q_ar": "ماذا يخزّن سنام الجمل؟",
+   "options": [
+    {
+     "en": "Fat",
+     "ar": "الدهن"
+    },
+    {
+     "en": "Water",
+     "ar": "الماء"
+    },
+    {
+     "en": "Air",
+     "ar": "الهواء"
+    }
+   ],
+   "answer": 0
+  }
+ },
+ {
+  "id": "oasis.intro",
+  "model_id": "oasis",
+  "model_name": "AlUla Oasis",
+  "model_name_ar": "واحة العلا",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/osais.glb",
+  "title": "AlUla Oasis: Introduction",
+  "title_ar": "واحة العلا: مقدمة",
+  "media": "audio",
+  "depth": 1,
+  "duration_sec": 60,
+  "points": 10,
+  "topics": {
+   "nature": 1,
+   "daily_life": 0.5,
+   "history": 0.3
+  },
+  "text_en": "AlUla grew around a fertile valley oasis fed by groundwater. Its date palms and gardens supported settlements for thousands of years, including the ancient kingdom of Dadan.",
+  "text_ar": "نشأت العلا حول واحة خصبة في وادٍ تغذّيه المياه الجوفية. وقد دعمت نخيلها وبساتينها الاستيطان آلاف السنين، ومن ذلك مملكة دادان القديمة."
+ },
+ {
+  "id": "oasis.hotspots",
+  "model_id": "oasis",
+  "model_name": "AlUla Oasis",
+  "model_name_ar": "واحة العلا",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/osais.glb",
+  "title": "AlUla Oasis: Explore the details",
+  "title_ar": "واحة العلا: استكشف التفاصيل",
+  "media": "hotspot3d",
+  "depth": 2,
+  "duration_sec": 120,
+  "points": 20,
+  "topics": {
+   "nature": 1,
+   "daily_life": 0.5,
+   "history": 0.3
+  },
+  "hotspots": [
+   {
+    "label_en": "Date palms",
+    "label_ar": "النخيل",
+    "text_en": "Main crop of the oasis.",
+    "text_ar": "المحصول الرئيس في الواحة."
+   },
+   {
+    "label_en": "Water source",
+    "label_ar": "مصدر الماء",
+    "text_en": "Groundwater reached through wells.",
+    "text_ar": "مياه جوفية يُوصَل إليها بالآبار."
+   },
+   {
+    "label_en": "Gardens",
+    "label_ar": "البساتين",
+    "text_en": "Citrus and palm gardens.",
+    "text_ar": "بساتين الحمضيات والنخيل."
+   }
+  ]
+ },
+ {
+  "id": "oasis.deep",
+  "model_id": "oasis",
+  "model_name": "AlUla Oasis",
+  "model_name_ar": "واحة العلا",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/osais.glb",
+  "title": "AlUla Oasis: In depth",
+  "title_ar": "واحة العلا: بالتفصيل",
+  "media": "text",
+  "depth": 3,
+  "duration_sec": 150,
+  "points": 30,
+  "topics": {
+   "nature": 1,
+   "daily_life": 0.5,
+   "history": 0.3
+  },
+  "text_en": "Farmers reached groundwater through wells and channelled it to gardens of date palms and citrus. The oasis made AlUla a natural resting point for caravans: travellers could find water, food and shade before continuing north or south.",
+  "text_ar": "وصل المزارعون إلى المياه الجوفية عبر الآبار ووجّهوها إلى بساتين النخيل والحمضيات. وجعلت الواحة العلا محطة استراحة طبيعية للقوافل؛ إذ يجد المسافرون الماء والطعام والظل قبل مواصلة الطريق شمالًا أو جنوبًا."
+ },
+ {
+  "id": "oasis.quiz",
+  "model_id": "oasis",
+  "model_name": "AlUla Oasis",
+  "model_name_ar": "واحة العلا",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/osais.glb",
+  "title": "AlUla Oasis: Quick quiz",
+  "title_ar": "واحة العلا: اختبار سريع",
+  "media": "quiz",
+  "depth": 2,
+  "duration_sec": 60,
+  "points": 20,
+  "topics": {
+   "nature": 1,
+   "daily_life": 0.5,
+   "history": 0.3
+  },
+  "quiz": {
+   "q_en": "What was the main water source of the AlUla oasis?",
+   "q_ar": "ما مصدر المياه الرئيس لواحة العلا؟",
+   "options": [
+    {
+     "en": "Groundwater from wells",
+     "ar": "المياه الجوفية من الآبار"
+    },
+    {
+     "en": "A large river",
+     "ar": "نهر كبير"
+    },
+    {
+     "en": "Seawater",
+     "ar": "مياه البحر"
+    }
+   ],
+   "answer": 0
+  }
+ },
+ {
+  "id": "tent.intro",
+  "model_id": "tent",
+  "model_name": "Bedouin Tent (Bayt al-Sha'r)",
+  "model_name_ar": "بيت الشَّعر",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/tent_arab.glb",
+  "title": "Bedouin Tent (Bayt al-Sha'r): Introduction",
+  "title_ar": "بيت الشَّعر: مقدمة",
+  "media": "audio",
+  "depth": 1,
+  "duration_sec": 60,
+  "points": 10,
+  "topics": {
+   "culture": 1,
+   "daily_life": 0.8,
+   "architecture": 0.3
+  },
+  "text_en": "The traditional Bedouin tent is called bayt al-sha'r, 'house of hair', because it is woven from black goat hair.",
+  "text_ar": "يُسمّى خيمة البدو التقليدية «بيت الشَّعر» لأنها تُنسج من شعر الماعز الأسود."
+ },
+ {
+  "id": "tent.hotspots",
+  "model_id": "tent",
+  "model_name": "Bedouin Tent (Bayt al-Sha'r)",
+  "model_name_ar": "بيت الشَّعر",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/tent_arab.glb",
+  "title": "Bedouin Tent (Bayt al-Sha'r): Explore the details",
+  "title_ar": "بيت الشَّعر: استكشف التفاصيل",
+  "media": "hotspot3d",
+  "depth": 2,
+  "duration_sec": 120,
+  "points": 20,
+  "topics": {
+   "culture": 1,
+   "daily_life": 0.8,
+   "architecture": 0.3
+  },
+  "hotspots": [
+   {
+    "label_en": "Goat-hair roof",
+    "label_ar": "سقف شعر الماعز",
+    "text_en": "Swells when wet to keep rain out.",
+    "text_ar": "ينتفخ عند البلل فيمنع المطر."
+   },
+   {
+    "label_en": "Dividing curtain",
+    "label_ar": "الستار الفاصل",
+    "text_en": "Separates majlis and family areas.",
+    "text_ar": "يفصل المجلس عن قسم العائلة."
+   },
+   {
+    "label_en": "Tent poles & ropes",
+    "label_ar": "الأعمدة والحبال",
+    "text_en": "Hold the woven strips taut.",
+    "text_ar": "تشد شرائح النسيج."
+   }
+  ]
+ },
+ {
+  "id": "tent.deep",
+  "model_id": "tent",
+  "model_name": "Bedouin Tent (Bayt al-Sha'r)",
+  "model_name_ar": "بيت الشَّعر",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/tent_arab.glb",
+  "title": "Bedouin Tent (Bayt al-Sha'r): In depth",
+  "title_ar": "بيت الشَّعر: بالتفصيل",
+  "media": "text",
+  "depth": 3,
+  "duration_sec": 150,
+  "points": 30,
+  "topics": {
+   "culture": 1,
+   "daily_life": 0.8,
+   "architecture": 0.3
+  },
+  "text_en": "Goat-hair fabric swells slightly when wet, which helps keep rain out, while the loose weave lets air pass in the heat. A woven curtain divides the tent into a men's section for receiving guests (the majlis) and a family section.",
+  "text_ar": "ينتفخ نسيج شعر الماعز قليلًا عند البلل فيمنع تسرّب المطر، بينما يسمح نسجه المفتوح بمرور الهواء في الحر. ويقسم ستار منسوج الخيمة إلى قسم للرجال لاستقبال الضيوف (المجلس) وقسم للعائلة."
+ },
+ {
+  "id": "tent.quiz",
+  "model_id": "tent",
+  "model_name": "Bedouin Tent (Bayt al-Sha'r)",
+  "model_name_ar": "بيت الشَّعر",
+  "model_kind": "glb",
+  "model_url": "/static/models/opt/tent_arab.glb",
+  "title": "Bedouin Tent (Bayt al-Sha'r): Quick quiz",
+  "title_ar": "بيت الشَّعر: اختبار سريع",
+  "media": "quiz",
+  "depth": 2,
+  "duration_sec": 60,
+  "points": 20,
+  "topics": {
+   "culture": 1,
+   "daily_life": 0.8,
+   "architecture": 0.3
+  },
+  "quiz": {
+   "q_en": "Why is the Bedouin tent called 'house of hair'?",
+   "q_ar": "لماذا تُسمّى خيمة البدو «بيت الشَّعر»؟",
+   "options": [
+    {
+     "en": "It is woven from goat hair",
+     "ar": "لأنها تُنسج من شعر الماعز"
+    },
+    {
+     "en": "It is made of human hair",
+     "ar": "لأنها من شعر الإنسان"
+    },
+    {
+     "en": "It is covered with palm fibre",
+     "ar": "لأنها مغطاة بليف النخل"
+    }
+   ],
+   "answer": 0
+  }
+ }
+]

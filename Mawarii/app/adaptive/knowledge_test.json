@@ -1,0 +1,418 @@
+[
+ {
+  "id": "K01",
+  "form": "A",
+  "model_id": "qasr_al_farid",
+  "q_en": "In which year was Hegra inscribed as a UNESCO World Heritage Site?",
+  "q_ar": "في أي عام أُدرجت الحِجر في قائمة التراث العالمي لليونسكو؟",
+  "options": [
+   {
+    "en": "2008",
+    "ar": "2008"
+   },
+   {
+    "en": "1995",
+    "ar": "1995"
+   },
+   {
+    "en": "2015",
+    "ar": "2015"
+   },
+   {
+    "en": "2020",
+    "ar": "2020"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K02",
+  "form": "B",
+  "model_id": "qasr_al_farid",
+  "q_en": "How many pilasters decorate the façade of Qasr al-Farid?",
+  "q_ar": "كم عمودًا جداريًا يزيّن واجهة قصر الفريد؟",
+  "options": [
+   {
+    "en": "Four",
+    "ar": "أربعة"
+   },
+   {
+    "en": "Two",
+    "ar": "اثنان"
+   },
+   {
+    "en": "Six",
+    "ar": "ستة"
+   },
+   {
+    "en": "None",
+    "ar": "لا يوجد"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K03",
+  "form": "A",
+  "model_id": "qasr_al_farid",
+  "q_en": "In which direction did Nabataean carvers cut tomb façades?",
+  "q_ar": "في أي اتجاه نحت الأنباط واجهات المقابر؟",
+  "options": [
+   {
+    "en": "From top to bottom",
+    "ar": "من الأعلى إلى الأسفل"
+   },
+   {
+    "en": "From bottom to top",
+    "ar": "من الأسفل إلى الأعلى"
+   },
+   {
+    "en": "From left to right",
+    "ar": "من اليسار إلى اليمين"
+   },
+   {
+    "en": "All at once with moulds",
+    "ar": "دفعة واحدة بالقوالب"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K04",
+  "form": "B",
+  "model_id": "ancient_pottery",
+  "q_en": "Nabataean fine pottery is known for its…",
+  "q_ar": "يُعرف الفخار النبطي الرقيق بـ…",
+  "options": [
+   {
+    "en": "Very thin walls",
+    "ar": "جدرانه الرقيقة جدًا"
+   },
+   {
+    "en": "Glass coating",
+    "ar": "طلائه الزجاجي"
+   },
+   {
+    "en": "Large size",
+    "ar": "حجمه الكبير"
+   },
+   {
+    "en": "Metal handles",
+    "ar": "مقابضه المعدنية"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K05",
+  "form": "A",
+  "model_id": "ancient_pottery",
+  "q_en": "Which motifs were typically painted on Nabataean fine ware?",
+  "q_ar": "ما الزخارف التي رُسمت عادةً على الفخار النبطي الرقيق؟",
+  "options": [
+   {
+    "en": "Plant motifs such as leaves and palmettes",
+    "ar": "زخارف نباتية كالأوراق وسعف النخيل"
+   },
+   {
+    "en": "Human portraits",
+    "ar": "صور بشرية"
+   },
+   {
+    "en": "Written poems",
+    "ar": "قصائد مكتوبة"
+   },
+   {
+    "en": "Geometric stars only",
+    "ar": "نجوم هندسية فقط"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K06",
+  "form": "B",
+  "model_id": "roman_oil_lamp",
+  "q_en": "Ancient oil lamps were mostly produced using…",
+  "q_ar": "صُنعت السُرج الزيتية القديمة غالبًا باستخدام…",
+  "options": [
+   {
+    "en": "Two-part moulds",
+    "ar": "قوالب من جزأين"
+   },
+   {
+    "en": "Glass blowing",
+    "ar": "نفخ الزجاج"
+   },
+   {
+    "en": "Metal casting only",
+    "ar": "الصب المعدني فقط"
+   },
+   {
+    "en": "Stone carving",
+    "ar": "نحت الحجر"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K07",
+  "form": "A",
+  "model_id": "roman_oil_lamp",
+  "q_en": "In which year did Rome annex the Nabataean kingdom?",
+  "q_ar": "في أي عام ضمّت روما المملكة النبطية؟",
+  "options": [
+   {
+    "en": "106 CE",
+    "ar": "106م"
+   },
+   {
+    "en": "30 BCE",
+    "ar": "30 ق.م"
+   },
+   {
+    "en": "330 CE",
+    "ar": "330م"
+   },
+   {
+    "en": "622 CE",
+    "ar": "622م"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K08",
+  "form": "B",
+  "model_id": "dallah_coffee",
+  "q_en": "When was Arabic coffee added to UNESCO's intangible heritage list?",
+  "q_ar": "متى أُدرجت القهوة العربية في قائمة التراث غير المادي لليونسكو؟",
+  "options": [
+   {
+    "en": "2015",
+    "ar": "2015"
+   },
+   {
+    "en": "2008",
+    "ar": "2008"
+   },
+   {
+    "en": "2001",
+    "ar": "2001"
+   },
+   {
+    "en": "2022",
+    "ar": "2022"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K09",
+  "form": "A",
+  "model_id": "dallah_coffee",
+  "q_en": "With which hand does a guest receive the coffee cup?",
+  "q_ar": "بأي يد يتسلّم الضيف فنجان القهوة؟",
+  "options": [
+   {
+    "en": "Right hand",
+    "ar": "اليد اليمنى"
+   },
+   {
+    "en": "Left hand",
+    "ar": "اليد اليسرى"
+   },
+   {
+    "en": "Either hand",
+    "ar": "أي يد"
+   },
+   {
+    "en": "Both hands",
+    "ar": "كلتا اليدين"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K10",
+  "form": "B",
+  "model_id": "camel",
+  "q_en": "Which goods did incense-route caravans carry through AlUla?",
+  "q_ar": "ما السلع التي حملتها قوافل طريق البخور عبر العلا؟",
+  "options": [
+   {
+    "en": "Frankincense and myrrh",
+    "ar": "اللبان والمرّ"
+   },
+   {
+    "en": "Silk and porcelain",
+    "ar": "الحرير والخزف"
+   },
+   {
+    "en": "Gold coins only",
+    "ar": "العملات الذهبية فقط"
+   },
+   {
+    "en": "Salt fish",
+    "ar": "السمك المملّح"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K11",
+  "form": "A",
+  "model_id": "camel",
+  "q_en": "How did the Lihyanite and Nabataean kingdoms profit from caravans?",
+  "q_ar": "كيف استفادت المملكتان اللحيانية والنبطية من القوافل؟",
+  "options": [
+   {
+    "en": "By taxing the passing trade",
+    "ar": "بفرض الضرائب على التجارة العابرة"
+   },
+   {
+    "en": "By selling camels to Rome",
+    "ar": "ببيع الجمال لروما"
+   },
+   {
+    "en": "By mining gold",
+    "ar": "بتعدين الذهب"
+   },
+   {
+    "en": "By fishing",
+    "ar": "بصيد الأسماك"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K12",
+  "form": "B",
+  "model_id": "camel",
+  "q_en": "A camel's hump mainly stores…",
+  "q_ar": "يخزّن سنام الجمل أساسًا…",
+  "options": [
+   {
+    "en": "Fat",
+    "ar": "الدهن"
+   },
+   {
+    "en": "Water",
+    "ar": "الماء"
+   },
+   {
+    "en": "Air",
+    "ar": "الهواء"
+   },
+   {
+    "en": "Salt",
+    "ar": "الملح"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K13",
+  "form": "A",
+  "model_id": "oasis",
+  "q_en": "Which ancient kingdom developed in the AlUla oasis?",
+  "q_ar": "أي مملكة قديمة نشأت في واحة العلا؟",
+  "options": [
+   {
+    "en": "Dadan",
+    "ar": "دادان"
+   },
+   {
+    "en": "Saba",
+    "ar": "سبأ"
+   },
+   {
+    "en": "Palmyra",
+    "ar": "تدمر"
+   },
+   {
+    "en": "Aksum",
+    "ar": "أكسوم"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K14",
+  "form": "B",
+  "model_id": "oasis",
+  "q_en": "How did AlUla farmers obtain water for their gardens?",
+  "q_ar": "كيف حصل مزارعو العلا على الماء لبساتينهم؟",
+  "options": [
+   {
+    "en": "Wells reaching groundwater",
+    "ar": "آبار تصل إلى المياه الجوفية"
+   },
+   {
+    "en": "A permanent river",
+    "ar": "نهر دائم"
+   },
+   {
+    "en": "Desalinated seawater",
+    "ar": "مياه بحر محلّاة"
+   },
+   {
+    "en": "Snowmelt",
+    "ar": "ذوبان الثلوج"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K15",
+  "form": "A",
+  "model_id": "tent",
+  "q_en": "The bayt al-sha'r tent is woven from…",
+  "q_ar": "يُنسج بيت الشَّعر من…",
+  "options": [
+   {
+    "en": "Goat hair",
+    "ar": "شعر الماعز"
+   },
+   {
+    "en": "Cotton",
+    "ar": "القطن"
+   },
+   {
+    "en": "Palm leaves",
+    "ar": "سعف النخيل"
+   },
+   {
+    "en": "Sheep wool only",
+    "ar": "صوف الغنم فقط"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K16",
+  "form": "B",
+  "model_id": "tent",
+  "q_en": "What is the men's guest section of the tent called?",
+  "q_ar": "ماذا يُسمّى قسم الرجال لاستقبال الضيوف في الخيمة؟",
+  "options": [
+   {
+    "en": "Majlis",
+    "ar": "المجلس"
+   },
+   {
+    "en": "Diwan al-nisa",
+    "ar": "ديوان النساء"
+   },
+   {
+    "en": "Souq",
+    "ar": "السوق"
+   },
+   {
+    "en": "Iwan",
+    "ar": "الإيوان"
+   }
+  ],
+  "answer": 0
+ }
+]

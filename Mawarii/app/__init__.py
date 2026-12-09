@@ -6,6 +6,7 @@ from flask_login import LoginManager, login_user, logout_user, login_required, c
 import qrcode
 from flask import send_file
 import io
+from markupsafe import escape
 import os
 import json
 from datetime import datetime, timedelta
@@ -142,7 +143,7 @@ def create_app():
     app.config['MIMETYPES'] = {'usdz': 'application/x-usdz'}
     
     # App config
-    app.config['SECRET_KEY'] = 'your-secret-key-change-this'
+    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or os.urandom(32).hex()
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
@@ -160,7 +161,8 @@ def create_app():
         
         # Create default admin user if not exists
         admin = User.query.filter_by(role='admin').first()
-        if not admin:
+        admin_pw = os.environ.get('ADMIN_PASSWORD')
+        if not admin and admin_pw:
             admin_user = User(
                 username='admin',
                 email='admin@heritageguide.ai',
@@ -168,10 +170,10 @@ def create_app():
                 interests='',
                 experience_level='expert'
             )
-            admin_user.set_password('admin123')
+            admin_user.set_password(admin_pw)
             db.session.add(admin_user)
             db.session.commit()
-            print("✅ Default admin created: username='admin', password='admin123'")
+            print("✅ Admin account created from ADMIN_PASSWORD")
 
     # ===========================================================
     # Helper Functions
@@ -242,8 +244,8 @@ def create_app():
             'hegra_tomb': {'name': 'Hegra - Qasr al-Farid', 'model_file': 'hegra_tomb.glb'},
             'alula_old_town': {'name': 'AlUla Old Town', 'model_file': 'alula_old_town.glb'}
         }
-        info = heritage_data.get(heritage_id, heritage_data['hegra_tomb'])
-        return render_template('heritage_detail.html', title=info['name'], heritage=info, heritage_id=heritage_id)
+        # template never existed (500 error) - send users to the working explorer
+        return redirect(url_for('free_explore'))
 
     @app.route('/heritage/ar/<model_name>')
     def heritage_ar_viewer(model_name):
@@ -254,7 +256,7 @@ def create_app():
         }
         if model_name not in ar_models:
             return "AR model not found", 404
-        return render_template('ar_model.html', title=f"AR View: {model_name.replace('_', ' ').title()}", model_file=ar_models[model_name])
+        return redirect(url_for('free_explore'))
 
     @app.route('/virtual-city-tour')
     def virtual_city_tour():
@@ -302,13 +304,7 @@ def create_app():
             6: {'name_en': 'Desert Oasis', 'name_ar': 'واحة الصحراء', 'model_file': 'desert_oasis.glb'}
         }
         
-        site = heritage_sites.get(site_id, heritage_sites[1])
-        return render_template('ar_site_viewer.html',
-                             current_lang=current_lang,
-                             is_rtl=current_lang == 'ar',
-                             site=site,
-                             site_id=site_id,
-                             title=f"{site['name_en']} - AR Experience")
+        return redirect(url_for('free_explore'))
 
     # ==================== AR API ENDPOINTS ====================
     
@@ -630,7 +626,8 @@ def create_app():
     @admin_required
     def admin_users():
         users = User.query.order_by(User.created_at.desc()).all()
-        return render_template('admin_users.html', users=users)
+        rows = ''.join(f"<tr><td>{u.id}</td><td>{escape(u.username)}</td><td>{u.role}</td><td>{u.created_at:%Y-%m-%d}</td></tr>" for u in users)
+        return f"<h3>Users</h3><table border=1 cellpadding=4><tr><th>ID</th><th>User</th><th>Role</th><th>Created</th></tr>{rows}</table>" 
     
     @app.route('/admin/users/<int:user_id>/delete', methods=['POST'])
     @login_required
@@ -722,5 +719,11 @@ def create_app():
         response.headers['Content-Disposition'] = 'attachment; filename=metrics_export.csv'
         response.headers['Content-type'] = 'text/csv'
         return response
+
+    # ===========================================================
+    # ADAPTIVE RECOMMENDATION + STUDY LOGGING
+    # ===========================================================
+    from app.adaptive.study import register_study
+    register_study(app, admin_required)
 
     return app

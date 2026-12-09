@@ -1,0 +1,111 @@
+{
+ "scale_en": [
+  "Strongly disagree",
+  "Disagree",
+  "Neutral",
+  "Agree",
+  "Strongly agree"
+ ],
+ "scale_ar": [
+  "لا أوافق بشدة",
+  "لا أوافق",
+  "محايد",
+  "أوافق",
+  "أوافق بشدة"
+ ],
+ "sus": [
+  {
+   "id": "SUS1",
+   "en": "I think that I would like to use this system frequently.",
+   "ar": "أعتقد أنني سأرغب في استخدام هذا النظام بشكل متكرر."
+  },
+  {
+   "id": "SUS2",
+   "en": "I found the system unnecessarily complex.",
+   "ar": "وجدت النظام معقدًا بلا داعٍ."
+  },
+  {
+   "id": "SUS3",
+   "en": "I thought the system was easy to use.",
+   "ar": "وجدت النظام سهل الاستخدام."
+  },
+  {
+   "id": "SUS4",
+   "en": "I think that I would need the support of a technical person to be able to use this system.",
+   "ar": "أعتقد أنني سأحتاج إلى مساعدة شخص تقني لأتمكن من استخدام هذا النظام."
+  },
+  {
+   "id": "SUS5",
+   "en": "I found the various functions in this system were well integrated.",
+   "ar": "وجدت أن وظائف النظام المختلفة متكاملة بشكل جيد."
+  },
+  {
+   "id": "SUS6",
+   "en": "I thought there was too much inconsistency in this system.",
+   "ar": "وجدت أن هناك الكثير من عدم الاتساق في هذا النظام."
+  },
+  {
+   "id": "SUS7",
+   "en": "I would imagine that most people would learn to use this system very quickly.",
+   "ar": "أتوقع أن معظم الناس سيتعلمون استخدام هذا النظام بسرعة كبيرة."
+  },
+  {
+   "id": "SUS8",
+   "en": "I found the system very cumbersome to use.",
+   "ar": "وجدت النظام مرهقًا جدًا في الاستخدام."
+  },
+  {
+   "id": "SUS9",
+   "en": "I felt very confident using the system.",
+   "ar": "شعرت بثقة كبيرة أثناء استخدام النظام."
+  },
+  {
+   "id": "SUS10",
+   "en": "I needed to learn a lot of things before I could get going with this system.",
+   "ar": "احتجت إلى تعلم أشياء كثيرة قبل أن أتمكن من استخدام هذا النظام."
+  }
+ ],
+ "resque": [
+  {
+   "id": "RQ_relevance",
+   "en": "The suggested content matched my interests.",
+   "ar": "المحتوى المقترح كان مطابقًا لاهتماماتي."
+  },
+  {
+   "id": "RQ_accuracy",
+   "en": "The app understood what I like.",
+   "ar": "فهم التطبيق ما أحبه."
+  },
+  {
+   "id": "RQ_adaptation",
+   "en": "The suggestions got better as I used the app.",
+   "ar": "أصبحت الاقتراحات أفضل كلما استخدمت التطبيق."
+  },
+  {
+   "id": "RQ_novelty",
+   "en": "The app helped me discover content I would not have found myself.",
+   "ar": "ساعدني التطبيق على اكتشاف محتوى لم أكن لأجده بنفسي."
+  },
+  {
+   "id": "RQ_diversity",
+   "en": "The suggestions were varied.",
+   "ar": "كانت الاقتراحات متنوعة."
+  },
+  {
+   "id": "RQ_transparency",
+   "en": "I understood why content was suggested to me.",
+   "ar": "فهمت سبب اقتراح المحتوى لي."
+  },
+  {
+   "id": "RQ_trust",
+   "en": "I trust the app's suggestions.",
+   "ar": "أثق في اقتراحات التطبيق."
+  },
+  {
+   "id": "RQ_intention",
+   "en": "I would use these suggestions on a real visit.",
+   "ar": "سأستخدم هذه الاقتراحات في زيارة حقيقية."
+  }
+ ],
+ "note": "SUS: Brooke (1996). For publication, use the validated Arabic SUS (AlGhannam et al., 2018). Recommender items adapted from ResQue (Pu, Chen & Hu, 2011)."
+}

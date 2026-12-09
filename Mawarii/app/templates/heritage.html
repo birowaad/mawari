@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
+<script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
 <div class="container-fluid px-0" id="mainContainer">
 
     <!-- Hero Title with AI Agent Indicator -->
@@ -106,7 +107,7 @@
                             <p class="small text-muted">Daily Life Artifact | 1st-2nd Century CE</p>
                             <span class="badge bg-info">🔍 Artifact</span>
                             <div class="mt-2">
-                                <button class="btn btn-sm btn-outline-info tour-start-btn" onclick="startTourStop(2, 'roman_oil_lamp', 'Roman Oil Lamp', 'glb', '/static/models/roman_oil_lamp_tarraco.glb')">
+                                <button class="btn btn-sm btn-outline-info tour-start-btn" onclick="startTourStop(2, 'roman_oil_lamp', 'Roman Oil Lamp', 'glb', '/static/models/opt/roman_oil_lamp_tarraco.glb')">
                                     <i class="bi bi-play-fill"></i> <span class="en-text">Start Tour</span><span class="ar-text" style="display: none;">ابدأ الجولة</span>
                                 </button>
                             </div>
@@ -121,7 +122,7 @@
                             <p class="small text-muted">Ship of the Desert</p>
                             <span class="badge bg-success">🌿 Desert Life</span>
                             <div class="mt-2">
-                                <button class="btn btn-sm btn-outline-success tour-start-btn" onclick="startTourStop(3, 'camel', 'Arabian Camel', 'glb', '/static/models/camel.glb')">
+                                <button class="btn btn-sm btn-outline-success tour-start-btn" onclick="startTourStop(3, 'camel', 'Arabian Camel', 'glb', '/static/models/opt/camel.glb')">
                                     <i class="bi bi-play-fill"></i> <span class="en-text">Start Tour</span><span class="ar-text" style="display: none;">ابدأ الجولة</span>
                                 </button>
                             </div>
@@ -284,7 +285,6 @@
     </div>
 </div>
 
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
 <script>
     // ==================== VARIABLES ====================
@@ -321,14 +321,14 @@
             { id: 'qasr_al_farid', name: 'Qasr al-Farid', icon: '🏛️', color: 'primary', type: 'sketchfab', url: '9b18367aac28420bbc066d65e73b9acd', description: 'The Lonely Castle | Hegra | 1st Century CE' }
         ],
         artifacts: [
-            { id: 'roman_oil_lamp', name: 'Roman Oil Lamp', icon: '🪔', color: 'warning', type: 'glb', url: '/static/models/roman_oil_lamp_tarraco.glb', description: 'Taracco | 1st-2nd Century CE' },
-            { id: 'ancient_pottery', name: 'Ancient Pottery', icon: '🏺', color: 'info', type: 'glb', url: '/static/models/ancient_pottery_set.glb', description: 'Nabataean | 1st Century BCE-1st Century CE' },
-            { id: 'dallah_coffee', name: 'Dallah Coffee', icon: '☕', color: 'danger', type: 'glb', url: '/static/models/dallah_arabian_coffee_pot.glb', description: 'Traditional Arabian | Hospitality Symbol' }
+            { id: 'roman_oil_lamp', name: 'Roman Oil Lamp', icon: '🪔', color: 'warning', type: 'glb', url: '/static/models/opt/roman_oil_lamp_tarraco.glb', description: 'Taracco | 1st-2nd Century CE' },
+            { id: 'ancient_pottery', name: 'Ancient Pottery', icon: '🏺', color: 'info', type: 'glb', url: '/static/models/opt/ancient_pottery_set.glb', description: 'Nabataean | 1st Century BCE-1st Century CE' },
+            { id: 'dallah_coffee', name: 'Dallah Coffee', icon: '☕', color: 'danger', type: 'glb', url: '/static/models/opt/dallah_arabian_coffee_pot.glb', description: 'Traditional Arabian | Hospitality Symbol' }
         ],
         desert: [
-            { id: 'camel', name: 'Arabian Camel', icon: '🐪', color: 'success', type: 'glb', url: '/static/models/camel.glb', description: 'Ship of the Desert' },
-            { id: 'oasis', name: 'Desert Oasis', icon: '🌴', color: 'info', type: 'glb', url: '/static/models/osais.glb', description: 'AlUla Valley' },
-            { id: 'tent', name: 'Arabian Tent', icon: '🏕️', color: 'secondary', type: 'glb', url: '/static/models/tent_arab.glb', description: 'Bedouin Dwelling' }
+            { id: 'camel', name: 'Arabian Camel', icon: '🐪', color: 'success', type: 'glb', url: '/static/models/opt/camel.glb', description: 'Ship of the Desert' },
+            { id: 'oasis', name: 'Desert Oasis', icon: '🌴', color: 'info', type: 'glb', url: '/static/models/opt/osais.glb', description: 'AlUla Valley' },
+            { id: 'tent', name: 'Arabian Tent', icon: '🏕️', color: 'secondary', type: 'glb', url: '/static/models/opt/tent_arab.glb', description: 'Bedouin Dwelling' }
         ]
     };
     
@@ -421,27 +421,21 @@
                 
                 row.innerHTML = `
                     <div class="row g-3">
-                        ${data.recommendations.slice(0, 3).map(rec => `
+                        ${data.recommendations.slice(0, 3).map((rec, pos) => `
                             <div class="col-md-4">
                                 <div class="card h-100 border-warning shadow-sm">
                                     <div class="card-body text-center">
-                                        <div class="position-absolute top-0 end-0 m-2">
-                                            <span class="badge bg-warning">${rec.similarity_score}% match</span>
-                                        </div>
                                         <i class="bi bi-star-fill text-warning fs-1"></i>
-                                        <h6 class="mt-2 fw-bold">${rec.name}</h6>
-                                        <p class="small text-muted">AI Recommended</p>
-                                        <button class="btn btn-sm btn-warning w-100 explore-btn" onclick='alert("Loading model...")'>
+                                        <h6 class="mt-2 fw-bold">${rec.title}</h6>
+                                        <p class="small text-muted">${rec.reason || 'Suggested next'} · ${Math.round(rec.duration_sec / 60)} min</p>
+                                        <button class="btn btn-sm btn-warning w-100 explore-btn"
+                                            onclick='openRecommended(${data.impression_id}, ${JSON.stringify(rec)}, ${pos})'>
                                             <i class="bi bi-vr"></i> Explore Now
                                         </button>
                                     </div>
                                 </div>
                             </div>
                         `).join('')}
-                    </div>
-                    <div class="alert alert-info mt-3 text-center">
-                        <i class="bi bi-robot"></i> 
-                        <strong>🤖 AI Agent Insight:</strong> Based on your interests, we recommend starting with ${data.recommendations[0]?.name || 'heritage sites'}!
                     </div>
                 `;
             }
@@ -543,8 +537,43 @@
         document.getElementById(btn3).classList.remove('btn-warning');
     }
     
+    // ==================== ADAPTIVE TRACKING ====================
+    const RATE_EVERY = 3;            // ask for an explicit rating every 3rd view
+    let viewsSinceRating = 0;
+
+    function finishCurrentView(opts = {}) {
+        const cid = HGTracker.current();
+        if (!cid) return;
+        HGTracker.endView(opts);
+        viewsSinceRating += 1;
+        if (viewsSinceRating >= RATE_EVERY) { viewsSinceRating = 0; askRating(cid); }
+        setTimeout(loadAIRecommendations, 300);
+    }
+
+    function askRating(cid) {
+        const box = document.createElement('div');
+        box.className = 'position-fixed bottom-0 start-50 translate-middle-x mb-3 p-3 bg-white shadow rounded';
+        box.style.zIndex = 2000;
+        box.innerHTML = `<div class="small mb-2">How interesting was that content?</div>` +
+            [1,2,3,4,5].map(n => `<button class="btn btn-sm btn-outline-warning me-1">${n}</button>`).join('') +
+            `<button class="btn btn-sm btn-link">Skip</button>`;
+        box.querySelectorAll('button').forEach((b, i) => b.onclick = () => {
+            if (i < 5) HGTracker.rate(cid, i + 1);
+            box.remove();
+        });
+        document.body.appendChild(box);
+    }
+
+    function openRecommended(impressionId, rec, pos) {
+        HGTracker.recClick(impressionId, rec.id, pos);
+        finishCurrentView();
+        loadModel(rec.model_id, rec.name, rec.model_kind, rec.model_url, rec.id);
+    }
+
     // ==================== LOAD MODEL ====================
-    function loadModel(modelId, modelName, modelType, modelUrl) {
+    function loadModel(modelId, modelName, modelType, modelUrl, contentId) {
+        finishCurrentView();
+        HGTracker.startView(contentId || `${modelId}.intro`);
         const container = document.getElementById('modelContainer');
         currentModelId = modelId;
         currentModelType = modelType;
@@ -641,6 +670,7 @@
             progressBar.style.width = '100%';
             setTimeout(() => { progressBar.style.width = '0%'; }, 500);
             if (currentModelId) recordExploration(currentModelId, 0, 1);
+            HGTracker.markCompleted();
         };
         
         speechSynth.speak(currentUtterance);
@@ -668,6 +698,7 @@
     
     function closeStoryPanel() {
         if (isPlaying && speechSynth) speechSynth.cancel();
+        finishCurrentView();
         if (progressInterval) clearInterval(progressInterval);
         document.getElementById('storyPanel').style.transform = 'translateY(100%)';
         setTimeout(() => { document.getElementById('storyPanel').style.display = 'none'; }, 300);
