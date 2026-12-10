@@ -14,7 +14,24 @@
         </form>
       </div>
       {% endif %}
-      <div id="viewer" class="rounded bg-dark position-relative" style="min-height:55vh"></div>
+      <div id="gamebar" class="d-flex align-items-center gap-2 mb-2 p-2 rounded" style="background:linear-gradient(90deg,#322A63,#B85C38);color:#fff">
+        <span class="fs-5">⭐ <b id="gPoints">0</b></span>
+        <div class="flex-grow-1">
+          <div class="small"><span id="gLevel">—</span> <span class="opacity-75" id="gNext"></span></div>
+          <div class="progress" style="height:6px;background:rgba(255,255,255,.25)"><div id="gBar" class="progress-bar bg-warning" style="width:0%"></div></div>
+        </div>
+        <span id="gBadges" class="fs-5"></span>
+        <button class="btn btn-sm btn-warning" onclick="toggleQuests()">🎯 {{ 'المهام' if current_lang=='ar' else 'Quests' }}</button>
+      </div>
+      <div id="quests" class="card card-body mb-2 small" style="display:none"></div>
+      <div id="viewer" class="rounded bg-dark position-relative" style="min-height:55vh">
+        <div class="text-white-50 p-5 text-center">{{ 'اختر محتوى من «مقترح لك» للبدء' if current_lang=='ar' else 'Pick something from “Suggested for you” to start' }}</div>
+      </div>
+      <div class="small text-muted mt-1" id="credit"></div>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-sm btn-outline-secondary" id="ambBtn" onclick="toggleAmbient()">🎵 {{ 'أصوات الصحراء' if current_lang=='ar' else 'Desert ambience' }}</button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="resetView()">⟲ {{ 'إعادة العرض' if current_lang=='ar' else 'Reset view' }}</button>
+      </div>
       <div id="unitPanel" class="card card-body mt-2"></div>
     </div>
     <!-- recommendations + browse -->
@@ -22,6 +39,12 @@
       <div class="card mb-3 border-warning">
         <div class="card-header bg-warning fw-bold">{{ 'مقترح لك' if current_lang=='ar' else 'Suggested for you' }}</div>
         <div class="list-group list-group-flush" id="recs"></div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-header fw-bold d-flex justify-content-between">
+          <span>{{ 'ما فهمه الدليل الذكي عن اهتماماتك' if current_lang=='ar' else 'What the guide has learned about you' }}</span>
+        </div>
+        <div class="card-body small" id="profile"><span class="text-muted">{{ 'استكشف لتظهر اهتماماتك هنا' if current_lang=='ar' else 'Explore to see your interests here' }}</span></div>
       </div>
       <div class="card">
         <div class="card-header fw-bold">{{ 'كل المحتوى' if current_lang=='ar' else 'All content' }}</div>
@@ -31,39 +54,139 @@
   </div>
 </div>
 
+<div id="agent" class="position-fixed bottom-0 m-3" style="z-index:1900; max-width:min(340px, 85vw); {{ 'left' if current_lang=='ar' else 'right' }}:0">
+  <div id="agentMsg" class="p-3 bg-white rounded-4 border border-warning mb-2 small" style="display:none"></div>
+  <div class="d-flex align-items-center gap-2 justify-content-end">
+    <div id="askBox" class="input-group input-group-sm" style="display:none; width:240px">
+      <input id="askInput" class="form-control" placeholder="{{ 'اسألي سنا عن العلا…' if current_lang=='ar' else 'Ask Sana about AlUla…' }}" onkeydown="if(event.key==='Enter')askAgent()">
+      <button class="btn btn-warning" onclick="askAgent()">➤</button>
+    </div>
+    <button class="btn btn-warning rounded-circle shadow fs-4" style="width:56px;height:56px" title="Sana" onclick="toggleAsk()">🧕🏻</button>
+  </div>
+</div>
+<div id="toast" class="position-fixed top-0 start-50 translate-middle-x mt-3 p-3 rounded-4 shadow text-center" style="display:none; z-index:2100; background:#fff8e1; border:2px solid #E0A33A; min-width:260px"></div>
+
 <script>
 const LANG = '{{ current_lang }}', AR = LANG === 'ar';
 const L = (en, ar) => AR ? (ar || en) : en;
 const TOPIC = {architecture:['architecture','العمارة'], history:['history','التاريخ'], artifacts:['artifacts','القطع الأثرية'],
   nature:['nature','الطبيعة'], nabataean:['Nabataean civilisation','الحضارة النبطية'], culture:['culture','الثقافة'],
-  epigraphy:['inscriptions','النقوش'], daily_life:['daily life','الحياة اليومية']};
+  epigraphy:['inscriptions','النقوش'], daily_life:['daily life','الحياة اليومية'], trade:['trade & pilgrimage routes','التجارة وطرق الحج']};
 const MEDIA_ICON = {audio:'🎧', hotspot3d:'📍', text:'📖', quiz:'❓'};
 let CATALOG = [], byId = {}, current = null, currentModel = null, viewsSinceRating = 0;
+
+// ------------------------------------------------------------ gamification ----
+let G = null, idleSince = Date.now();
+async function refreshGame() {
+  const g = await (await fetch('/api/game/state')).json();
+  if (G) {
+    if (g.points > G.points) toast(`+${g.points - G.points} ⭐`, null, 1600);
+    g.badges.filter(b => !G.badges.some(x => x.id === b.id)).forEach(b => toast(`${b.icon} ${L('New badge!','وسام جديد!')}`, L(b.en, b.ar), 3500));
+    g.quests.filter(q => q.done && !G.quests.find(x => x.id === q.id).done).forEach(q => toast(`🎯 ${L('Quest complete!','أُنجزت المهمة!')} +${q.points}`, L(q.en, q.ar), 3500));
+    if (g.level > G.level) toast(`🎉 ${L('Level up!','ترقية!')}`, L(g.level_en, g.level_ar), 3500);
+  }
+  G = g;
+  document.getElementById('gPoints').textContent = g.points;
+  document.getElementById('gLevel').textContent = L(g.level_en, g.level_ar);
+  document.getElementById('gNext').textContent = g.next_level_at ? `· ${g.next_level_at - g.points} ${L('to next level','للمستوى التالي')}` : '';
+  document.getElementById('gBar').style.width = g.next_level_at ? `${100 * (g.points - g.level_floor) / (g.next_level_at - g.level_floor)}%` : '100%';
+  document.getElementById('gBadges').innerHTML = g.badges.map(b => `<span title="${L(b.en, b.ar)}">${b.icon}</span>`).join('');
+  document.getElementById('quests').innerHTML = g.quests.map(q => `
+    <div class="d-flex align-items-center mb-1 ${q.done ? 'text-success' : ''}">
+      <span style="width:24px">${q.done ? '✅' : '🎯'}</span>
+      <div class="flex-grow-1"><b>${L(q.en, q.ar)}</b> <span class="text-muted">(+${q.points})</span><br>${L(q.goal_en, q.goal_ar)}</div>
+      <span class="badge bg-${q.done ? 'success' : 'secondary'}">${q.progress}/${q.n}</span>
+    </div>`).join('');
+}
+function toggleQuests() { const q = document.getElementById('quests'); q.style.display = q.style.display === 'none' ? 'block' : 'none'; HGTracker.interaction('quests_open'); }
+function toast(title, sub, ms) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `<div class="fw-bold fs-5">${title}</div>${sub ? `<div>${sub}</div>` : ''}`;
+  t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', ms);
+}
+const afterEvent = () => setTimeout(() => HGTracker.flush().then(() => { refreshGame(); agentTick(); }), 150);
+
+// ------------------------------------------------------------- guide agent ----
+let agentAction = null, agentMsgId = null;
+async function agentTick() {
+  const idle = (Date.now() - idleSince) / 1000;
+  const d = await (await fetch(`/api/agent/next?current=${encodeURIComponent(current ? current.id : '')}&idle_sec=${idle}`)).json();
+  if (d.message) showAgent(d.message, d.action, d.message_id);
+}
+function showAgent(msg, action, id) {
+  agentAction = action; agentMsgId = id;
+  const box = document.getElementById('agentMsg');
+  const btn = action ? `<button class="btn btn-sm btn-warning me-1" onclick="agentAccept()">${action.type === 'ar' ? L('Try AR','جرّبي الواقع المعزز') : L('Show me','أريني')}</button>` : '';
+  box.innerHTML = `<div class="mb-2">🧕🏻 <b>${L('Sana','سنا')}:</b> ${msg}</div>${btn}<button class="btn btn-sm btn-link" onclick="agentDismiss()">${L('OK','حسنًا')}</button>`;
+  box.style.display = 'block';
+  clearTimeout(box._t);
+  if (!action) box._t = setTimeout(() => box.style.display = 'none', 15000);   // do not cover the view for long
+}
+function agentRespond(kind) { HGTracker.interaction(kind); fetch('/api/events', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify([{type:'agent_response', content_id: current ? current.id : null, message_id: agentMsgId, response: kind}])}); }
+function agentAccept() {
+  agentRespond('agent_accept');
+  if (agentAction && agentAction.type === 'open') openUnit(agentAction.id, 'agent');
+  if (agentAction && agentAction.type === 'ar') { const mv = document.getElementById('mv'); if (mv && mv.canActivateAR) mv.activateAR(); else toast(L('AR works on a phone','الواقع المعزز يعمل على الجوال'), L('Open this page on your phone','افتحي الصفحة على جوالك'), 3000); }
+  document.getElementById('agentMsg').style.display = 'none';
+}
+function agentDismiss() { agentRespond('agent_dismiss'); document.getElementById('agentMsg').style.display = 'none'; }
+function toggleAsk() { const b = document.getElementById('askBox'); b.style.display = b.style.display === 'none' ? 'flex' : 'none'; if (b.style.display === 'flex') document.getElementById('askInput').focus(); }
+async function askAgent() {
+  const inp = document.getElementById('askInput'), q = inp.value.trim(); if (!q) return;
+  inp.value = '';
+  const d = await (await fetch('/api/agent/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({q})})).json();
+  showAgent(d.answer, d.open ? {type:'open', id: d.open} : null, null);
+}
+['click','touchstart','keydown'].forEach(ev => document.addEventListener(ev, () => idleSince = Date.now(), {passive: true}));
+setInterval(agentTick, 20000);
 
 // ---------------------------------------------------------------- data ----
 async function init() {
   CATALOG = await (await fetch('/api/catalog')).json();
   CATALOG.forEach(u => byId[u.id] = u);
   renderBrowse();
-  await loadRecs();
+  const open = new URLSearchParams(location.search).get('open');
+  if (open && byId[open]) openUnit(open, 'link'); else await loadRecs();
+  refreshGame(); setTimeout(agentTick, 1500);
 }
 
 function renderBrowse() {
   const groups = {};
   CATALOG.forEach(u => (groups[u.model_id] = groups[u.model_id] || []).push(u));
-  document.getElementById('browse').innerHTML = Object.values(groups).map(g => `
+  let lastSite = null;
+  document.getElementById('browse').innerHTML = Object.values(groups).sort((a, b) => (a[0].site || '').localeCompare(b[0].site || '')).map(g => `
+    ${g[0].site !== lastSite ? (lastSite = g[0].site, `<div class="list-group-item bg-light fw-bold text-uppercase small">📍 ${L(g[0].site_en, g[0].site_ar)}</div>`) : ''}
     <div class="list-group-item"><div class="fw-bold small mb-1">${L(g[0].model_name, g[0].model_name_ar)}</div>
     ${g.map(u => `<button class="btn btn-sm btn-light me-1 mb-1" onclick="openUnit('${u.id}','browse')">${MEDIA_ICON[u.media]} ${L(u.title.split(': ')[1], (u.title_ar||'').split(': ')[1])}</button>`).join('')}
     </div>`).join('');
 }
 
+let NEXT = null, NEXT_IMP = null;
 async function loadRecs() {
-  const d = await (await fetch('/api/recommendations/v2?k=3')).json();
+  const ex = current ? `&exclude=${encodeURIComponent(current.id)}` : '';
+  const d = await (await fetch('/api/recommendations/v2?k=3' + ex)).json();
+  NEXT = d.recommendations[0] || null; NEXT_IMP = d.impression_id;
+  const chip = document.getElementById('arNext');
+  if (chip) chip.style.display = NEXT ? 'block' : 'none';
+  if (chip && NEXT) chip.innerHTML = `<button class="btn btn-warning btn-sm shadow" onclick='recClick(${NEXT_IMP}, "${NEXT.id}", 0)'>➜ ${L('Next for you: ','التالي لك: ')}${L(NEXT.title, NEXT.title_ar)}</button>`;
+  loadProfile();
   document.getElementById('recs').innerHTML = d.recommendations.map((r, i) => `
     <button class="list-group-item list-group-item-action" onclick='recClick(${d.impression_id}, "${r.id}", ${i})'>
       <div class="fw-bold">${MEDIA_ICON[r.media]} ${L(r.title, r.title_ar)}</div>
-      <small class="text-muted">${r.reason ? L('Because you like ' + TOPIC[r.reason][0], 'لأنك تهتم بـ' + TOPIC[r.reason][1]) + ' · ' : ''}${Math.round(r.duration_sec/60)} ${L('min','د')}</small>
+      <small class="text-muted">📍 ${L(r.site_en, r.site_ar)} · ${r.reason ? (TOPIC[r.reason] ? L('Because you like ' + TOPIC[r.reason][0], 'لأنك تهتم بـ' + TOPIC[r.reason][1]) : r.reason) + ' · ' : ''}${Math.round(r.duration_sec/60)} ${L('min','د')}</small>
     </button>`).join('') || `<div class="p-3 text-muted">${L('You have seen everything!','شاهدت كل المحتوى!')}</div>`;
+}
+
+async function loadProfile() {
+  const d = await (await fetch('/api/agent/insights')).json();
+  const inf = d.inferred_interests || {};
+  const ent = Object.entries(inf).filter(([k, v]) => TOPIC[k]).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(0.01, ...ent.map(e => e[1]));
+  if (!ent.length || max <= 0.01) return;
+  document.getElementById('profile').innerHTML = ent.slice(0, 5).map(([k, v]) => `
+    <div class="d-flex align-items-center mb-1"><span style="width:45%">${L(TOPIC[k][0], TOPIC[k][1])}</span>
+    <div class="progress flex-grow-1" style="height:8px"><div class="progress-bar bg-warning" style="width:${Math.max(0, v / max * 100)}%"></div></div></div>`).join('') +
+    `<div class="text-muted mt-1" style="font-size:.75rem">${L('Updated from what you open, how long you stay and how you interact.','يتحدّث بحسب ما تفتحه ومدة بقائك وتفاعلك.')}</div>`;
 }
 
 function recClick(imp, id, pos) { HGTracker.recClick(imp, id, pos); openUnit(id, 'rec'); }
@@ -72,6 +195,8 @@ function recClick(imp, id, pos) { HGTracker.recClick(imp, id, pos); openUnit(id,
 function showModel(u) {
   if (currentModel === u.model_id) return;
   currentModel = u.model_id;
+  const cr = document.getElementById('credit');
+  if (cr) cr.textContent = u.credit ? `3D: ${u.credit}` : '';
   const v = document.getElementById('viewer');
   if (u.model_kind === 'sketchfab') {
     v.innerHTML = `<iframe src="https://sketchfab.com/models/${u.model_url}/embed?ui_ar=1&ui_infos=0&ui_watermark=0"
@@ -81,11 +206,21 @@ function showModel(u) {
     return;
   }
   v.innerHTML = `<model-viewer id="mv" src="${u.model_url}" ar ar-modes="webxr scene-viewer quick-look"
-      ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1" loading="eager"
-      style="width:100%;height:55vh;background:#222">
+      ar-placement="floor" ar-scale="auto" camera-controls touch-action="pan-y" interaction-prompt="auto"
+      shadow-intensity="1.2" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
+      auto-rotate auto-rotate-delay="4000" interpolation-decay="120" loading="eager"
+      style="width:100%;height:55vh;background:radial-gradient(#3A2F6B,#120E26)">
       <button slot="ar-button" class="btn btn-warning position-absolute bottom-0 start-50 translate-middle-x mb-3">🕶️ ${L('View in your space (AR)','اعرضه في مكانك (واقع معزز)')}</button>
+      <div id="arNext" class="ar-chip" style="display:none"></div>
+      <div id="arCaption" class="ar-caption" style="display:none"></div>
     </model-viewer>`;
-  HGPerf.start(u.model_id, document.getElementById('mv'));
+  const mv = document.getElementById('mv');
+  HGPerf.start(u.model_id, mv);
+  mv.querySelector('[slot="ar-button"]').addEventListener('click', () => { HGTracker.interaction('ar_enter'); HGTracker.flush(); afterEvent(); });
+  mv.addEventListener('ar-status', e => {
+    const inAR = e.detail.status === 'session-started';
+    if (inAR && current && current.media === 'audio') speak();   // narrate inside AR
+  });
 }
 
 function placeHotspots(u) {
@@ -103,7 +238,9 @@ function placeHotspots(u) {
       b.dataset.position = pos[i % 3].join(' ') ;
       b.dataset.normal = '0 0 1';
       b.textContent = `${i + 1}`;
-      b.onclick = () => { HGTracker.interaction('hotspot'); showHotspot(h); opened.add(i);
+      b.onclick = () => { HGTracker.interaction('hotspot'); HGTracker.flush(); afterEvent(); showHotspot(h); opened.add(i);
+                          mv.cameraTarget = b.dataset.position.split(' ').map(n => n + 'm').join(' ');
+                          mv.cameraOrbit = 'auto auto 80%';
                           if (opened.size === u.hotspots.length) HGTracker.markCompleted(); };
       mv.appendChild(b);
     });
@@ -112,7 +249,23 @@ function placeHotspots(u) {
 }
 
 function showHotspot(h) {
-  document.getElementById('hsText').innerHTML = `<strong>${L(h.label_en, h.label_ar)}</strong> — ${L(h.text_en, h.text_ar)}`;
+  const html = `<strong>${L(h.label_en, h.label_ar)}</strong> — ${L(h.text_en, h.text_ar)}`;
+  const t = document.getElementById('hsText'); if (t) t.innerHTML = html;
+  const c = document.getElementById('arCaption');
+  if (c) { c.innerHTML = html; c.style.display = 'block'; clearTimeout(c._t); c._t = setTimeout(() => c.style.display = 'none', 6000); }
+  if ('speechSynthesis' in window) { speechSynthesis.cancel(); const ut = new SpeechSynthesisUtterance(L(h.text_en, h.text_ar)); ut.lang = AR ? 'ar-SA' : 'en-US'; speechSynthesis.speak(ut); }
+}
+
+function resetView() {
+  const mv = document.getElementById('mv');
+  if (mv) { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = 'auto auto auto'; }
+}
+
+let amb = null;
+function toggleAmbient() {
+  if (!amb) { amb = new Audio('/static/audio/wind_desert.mp3'); amb.loop = true; amb.volume = 0.25; }
+  if (amb.paused) { amb.play(); document.getElementById('ambBtn').classList.add('active'); HGTracker.interaction('ambient'); }
+  else { amb.pause(); document.getElementById('ambBtn').classList.remove('active'); }
 }
 
 // ---------------------------------------------------------------- units ----
@@ -123,6 +276,7 @@ function openUnit(id, source) {
   current = u;
   showModel(u);
   HGTracker.startView(id);
+  setTimeout(loadRecs, 300);        // after the previous view_end has been sent
   const p = document.getElementById('unitPanel');
   const head = `<h5>${MEDIA_ICON[u.media]} ${L(u.title, u.title_ar)}</h5>`;
   if (u.media === 'audio') {
@@ -152,6 +306,7 @@ function answer(i, btn) {
   document.querySelectorAll('#unitPanel button').forEach(b => b.disabled = true);
   current.quizResult = ok ? 1 : 0;
   HGTracker.markCompleted();
+  toast(ok ? `✅ ${L('Correct!','إجابة صحيحة!')}` : `❌ ${L('Not quite','ليست صحيحة')}`, ok ? L('+20 points when you move on','+20 نقطة عند الانتقال') : L(current.quiz.options[current.quiz.answer].en, current.quiz.options[current.quiz.answer].ar), 2200);
 }
 
 function speak() {
@@ -167,9 +322,9 @@ function finishView() {
   if (!current) return;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   HGTracker.endView({ quiz_correct: current.media === 'quiz' ? (current.quizResult ?? 0) : null });
+  afterEvent();
   const done = current; current = null;
   if (++viewsSinceRating >= 3) { viewsSinceRating = 0; askRating(done.id); }
-  setTimeout(loadRecs, 250);
 }
 
 function askRating(cid) {
@@ -194,4 +349,11 @@ setInterval(() => {
 {% endif %}
 document.addEventListener('DOMContentLoaded', init);
 </script>
+<style>
+  .ar-chip { position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:5; }
+  .ar-caption { position:absolute; bottom:80px; left:5%; right:5%; z-index:5; background:rgba(0,0,0,.72);
+                color:#fff; padding:10px 14px; border-radius:12px; font-size:.95rem; }
+  model-viewer .hs { width:30px; height:30px; padding:0; font-weight:700; border:2px solid #E0A33A; }
+  model-viewer .hs:hover { transform:scale(1.15); }
+</style>
 {% endblock %}

@@ -3,27 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>{{ title }} - HeritageGuide.AI</title>
+    <title>{{ title }} · {% if current_lang == 'ar' %}أثَر{% else %}Athar{% endif %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='image/athar-logo.svg') }}">
 
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-    <meta name="theme-color" content="#2E8B57">
+    <meta name="theme-color" content="#221B45">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="HeritageGuide AI">
+    <meta name="apple-mobile-web-app-title" content="Athar أثر">
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
     
     <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- RTL Support -->
     {% if is_rtl %}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.rtl.min.css') }}" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     {% endif %}
 
@@ -34,38 +35,38 @@
 
     <style>
         /* ============================================
-           HeritageGuide.AI - Color Variables
-           Inspired by AlUla Heritage & Saudi Vision 2030
+           Athar (أثَر) – "Desert night & sandstone" theme
+           night-indigo sky, sandstone/terracotta, lantern gold
            ============================================ */
         :root {
-            --sand-light: #F5E6D3;
-            --sand-medium: #E8D5B7;
-            --sand-dark: #D4B896;
-            --terracotta: #C17A5B;
-            --olive: #8B7D3C;
-            --gold: #DAA520;
-            --gold-dark: #B8860B;
-            --oasis-green: #2E8B57;
-            --oasis-green-dark: #1F6B43;
-            --oasis-green-light: #4CAF79;
-            --crimson: #B22222;
-            --text-dark: #4A3728;
-            --text-light: #F5F0E8;
-            --shadow: rgba(74, 55, 40, 0.1);
-            --navbar-bg-light: #2E8B57;
-            --navbar-bg-dark: #1F6B43;
+            --sand-light: #FBF6EE;
+            --sand-medium: #F1E4CF;
+            --sand-dark: #E0C9A3;
+            --terracotta: #B85C38;
+            --olive: #7A6A3A;
+            --gold: #E0A33A;
+            --gold-dark: #B97F1E;
+            --oasis-green: #B85C38;        /* primary accent (kept variable name for compatibility) */
+            --oasis-green-dark: #8E4426;
+            --oasis-green-light: #D9824F;
+            --crimson: #A8322D;
+            --text-dark: #2A2140;
+            --text-light: #F7F3FF;
+            --shadow: rgba(34, 27, 69, 0.12);
+            --navbar-bg-light: #322A63;
+            --navbar-bg-dark: #17122E;
         }
         
         [data-theme="dark"] {
-            --sand-light: #2A241E;
-            --sand-medium: #3D3228;
-            --sand-dark: #5A4A3A;
-            --terracotta: #9B6B52;
-            --text-light: #E8E0D5;
-            --text-dark: #D4C4B0;
-            --shadow: rgba(0, 0, 0, 0.3);
-            --navbar-bg-light: #1F6B43;
-            --navbar-bg-dark: #0E4A2E;
+            --sand-light: #141128;
+            --sand-medium: #1E1A3A;
+            --sand-dark: #2C2752;
+            --terracotta: #D9824F;
+            --text-light: #F7F3FF;
+            --text-dark: #E6E0F5;
+            --shadow: rgba(0, 0, 0, 0.35);
+            --navbar-bg-light: #1E1840;
+            --navbar-bg-dark: #0D0A1F;
         }
         
         body {
@@ -129,7 +130,7 @@
         
         /* Special AR Button */
         .nav-link-ar {
-            background: linear-gradient(135deg, #28a745, #20c997);
+            background: linear-gradient(135deg, #B85C38, #E0A33A);
             color: white !important;
             padding: 0.5rem 1.2rem !important;
             border-radius: 40px;
@@ -248,7 +249,7 @@
         /* Cards */
         .heritage-card {
             background: rgba(255, 248, 240, 0.9);
-            border: 1px solid rgba(46, 139, 87, 0.2);
+            border: 1px solid rgba(184, 92, 56, 0.2);
             border-radius: 20px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
@@ -271,9 +272,13 @@
         
         .btn-heritage:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+            box-shadow: 0 5px 15px rgba(184, 92, 56, 0.3);
         }
         
+        /* Phones: the full menu is tall, so do not keep it stuck over the content (3D/AR viewer) */
+        @media (max-width: 768px) {
+            .navbar-modern { position: relative; }
+        }
         @media (max-width: 768px) {
             .logo-text h1 { font-size: 1.2rem; }
             .logo-img { width: 40px; height: 40px; }
@@ -287,10 +292,10 @@
         <div class="container">
             <div class="d-flex justify-content-between align-items-center flex-wrap">
                 <div class="logo-container d-flex align-items-center gap-3">
-                    <img src="{{ url_for('static', filename='image/11.jpeg') }}" alt="HeritageGuide.AI Logo" class="logo-img">
+                    <img src="{{ url_for('static', filename='image/athar-logo.svg') }}" alt="Athar logo" class="logo-img">
                     <div class="logo-text">
-                        <h1>HeritageGuide.AI</h1>
-                        <p>{% if current_lang == 'en' %}AI-Powered AR Heritage Experiences{% else %}تجارب تراثية بالواقع المعزز والذكاء الاصطناعي{% endif %}</p>
+                        <h1>{% if current_lang == 'en' %}Athar{% else %}أثَر{% endif %}</h1>
+                        <p>{% if current_lang == 'en' %}Your adaptive AR heritage companion{% else %}رفيقك الذكي في رحلة التراث بالواقع المعزز{% endif %}</p>
                     </div>
                 </div>
                 
@@ -414,8 +419,8 @@
         <div class="container text-center">
             <div class="row">
                 <div class="col-md-4 mb-3">
-                    <h5><i class="bi bi-gem" style="color: var(--oasis-green);"></i> HeritageGuide.AI</h5>
-                    <p class="small opacity-75">{% if current_lang == 'en' %}AI-Powered Augmented Reality for Cultural Heritage{% else %}الواقع المعزز بالذكاء الاصطناعي للتراث الثقافي{% endif %}</p>
+                    <h5><img src="{{ url_for('static', filename='image/athar-logo.svg') }}" alt="" style="width:26px;height:26px;border-radius:7px"> {% if current_lang == 'en' %}Athar{% else %}أثَر{% endif %}</h5>
+                    <p class="small opacity-75">{% if current_lang == 'en' %}Adaptive recommendations, an intelligent guide and gamified AR for cultural heritage{% else %}توصيات تكيّفية ومرشد ذكي وتلعيب بالواقع المعزز للتراث الثقافي{% endif %}</p>
                 </div>
                 <div class="col-md-4 mb-3">
                     <h5><i class="bi bi-link-45deg"></i> {% if current_lang == 'en' %}Quick Links{% else %}روابط سريعة{% endif %}</h5>
@@ -434,12 +439,12 @@
                 </div>
             </div>
             <hr class="opacity-25">
-            <p class="small mb-0 opacity-50">© 2025 HeritageGuide.AI. {% if current_lang == 'en' %}All rights reserved.{% else %}جميع الحقوق محفوظة.{% endif %}</p>
+            <p class="small mb-0 opacity-50">© 2026 Athar (أثَر). {% if current_lang == 'en' %}All rights reserved.{% else %}جميع الحقوق محفوظة.{% endif %}</p>
             <p class="small opacity-50 mt-1">{% if current_lang == 'en' %}Supported by the Deanship of Graduate Studies and Scientific Research, Taif University{% else %}بدعم من عمادة الدراسات العليا والبحث العلمي، جامعة الطائف{% endif %}</p>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
     
     <script>
         function setLanguage(lang) {

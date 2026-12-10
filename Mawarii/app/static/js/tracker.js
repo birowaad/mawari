@@ -1,4 +1,4 @@
-/* HeritageGuide.AI behaviour tracker
+/* Athar behaviour tracker
  * Measures, per content unit: dwell time (only while the tab is visible),
  * user-driven 3D interactions (rotate/zoom via model-viewer), completion,
  * skips, replays, quiz result. Events are batched to /api/events.
@@ -14,19 +14,22 @@
   const queue = [];
   let cur = null;                 // current view
   let lastCam = 0;
+  let pending = Promise.resolve();
 
   const now = () => performance.now();
   const push = (ev) => { ev.ts = Date.now() / 1000; queue.push(ev); if (queue.length >= 5) flush(); };
 
   function flush(useBeacon) {
-    if (!queue.length) return;
+    if (!queue.length) return pending;
     const body = JSON.stringify(queue.splice(0, queue.length));
     if (useBeacon && navigator.sendBeacon) {
       navigator.sendBeacon('/api/events', new Blob([body], { type: 'application/json' }));
     } else {
-      fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                             body, credentials: 'same-origin', keepalive: true }).catch(() => {});
+      // serialise requests so the server receives events in the order they happened
+      pending = pending.then(() => fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                             body, credentials: 'same-origin', keepalive: true })).catch(() => {});
     }
+    return pending;
   }
 
   function visibleMs() {

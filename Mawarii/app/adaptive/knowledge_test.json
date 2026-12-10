@@ -156,32 +156,6 @@
   "answer": 0
  },
  {
-  "id": "K07",
-  "form": "A",
-  "model_id": "roman_oil_lamp",
-  "q_en": "In which year did Rome annex the Nabataean kingdom?",
-  "q_ar": "في أي عام ضمّت روما المملكة النبطية؟",
-  "options": [
-   {
-    "en": "106 CE",
-    "ar": "106م"
-   },
-   {
-    "en": "30 BCE",
-    "ar": "30 ق.م"
-   },
-   {
-    "en": "330 CE",
-    "ar": "330م"
-   },
-   {
-    "en": "622 CE",
-    "ar": "622م"
-   }
-  ],
-  "answer": 0
- },
- {
   "id": "K08",
   "form": "B",
   "model_id": "dallah_coffee",
@@ -286,32 +260,6 @@
   "answer": 0
  },
  {
-  "id": "K12",
-  "form": "B",
-  "model_id": "camel",
-  "q_en": "A camel's hump mainly stores…",
-  "q_ar": "يخزّن سنام الجمل أساسًا…",
-  "options": [
-   {
-    "en": "Fat",
-    "ar": "الدهن"
-   },
-   {
-    "en": "Water",
-    "ar": "الماء"
-   },
-   {
-    "en": "Air",
-    "ar": "الهواء"
-   },
-   {
-    "en": "Salt",
-    "ar": "الملح"
-   }
-  ],
-  "answer": 0
- },
- {
   "id": "K13",
   "form": "A",
   "model_id": "oasis",
@@ -411,6 +359,318 @@
    {
     "en": "Iwan",
     "ar": "الإيوان"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K17",
+  "form": "A",
+  "model_id": "jeddah_albalad",
+  "q_en": "In which year was Historic Jeddah inscribed on the UNESCO World Heritage List?",
+  "q_ar": "في أي عام أُدرجت جدة التاريخية في قائمة التراث العالمي لليونسكو؟",
+  "options": [
+   {
+    "en": "2014",
+    "ar": "2014"
+   },
+   {
+    "en": "2008",
+    "ar": "2008"
+   },
+   {
+    "en": "1990",
+    "ar": "1990"
+   },
+   {
+    "en": "2021",
+    "ar": "2021"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K18",
+  "form": "B",
+  "model_id": "jeddah_facade",
+  "q_en": "Al-Balad houses were mainly built from…",
+  "q_ar": "بُنيت بيوت البلد أساسًا من…",
+  "options": [
+   {
+    "en": "Coral stone from the Red Sea",
+    "ar": "الحجر المرجاني من البحر الأحمر"
+   },
+   {
+    "en": "Mudbrick",
+    "ar": "الطين"
+   },
+   {
+    "en": "Marble",
+    "ar": "الرخام"
+   },
+   {
+    "en": "Concrete",
+    "ar": "الخرسانة"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K19",
+  "form": "A",
+  "model_id": "jeddah_roshan",
+  "q_en": "A roshan is…",
+  "q_ar": "الروشان هو…",
+  "options": [
+   {
+    "en": "A projecting wooden lattice window",
+    "ar": "نافذة خشبية بارزة ذات مشربيات"
+   },
+   {
+    "en": "A type of coffee pot",
+    "ar": "نوع من دلال القهوة"
+   },
+   {
+    "en": "A desert plant",
+    "ar": "نبات صحراوي"
+   },
+   {
+    "en": "A fishing boat",
+    "ar": "قارب صيد"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K20",
+  "form": "B",
+  "model_id": "jeddah_roshan",
+  "q_en": "Rawashin combine natural ventilation with…",
+  "q_ar": "تجمع الرواشين بين التهوية الطبيعية و…",
+  "options": [
+   {
+    "en": "Privacy",
+    "ar": "الخصوصية"
+   },
+   {
+    "en": "Heating",
+    "ar": "التدفئة"
+   },
+   {
+    "en": "Water storage",
+    "ar": "تخزين الماء"
+   },
+   {
+    "en": "Defence",
+    "ar": "الدفاع"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K21",
+  "form": "A",
+  "model_id": "alula_old_house",
+  "q_en": "Roof beams of traditional AlUla houses were made of…",
+  "q_ar": "صُنعت عوارض أسقف بيوت العلا التقليدية من…",
+  "options": [
+   {
+    "en": "Palm trunks",
+    "ar": "جذوع النخل"
+   },
+   {
+    "en": "Iron",
+    "ar": "الحديد"
+   },
+   {
+    "en": "Teak",
+    "ar": "خشب الساج"
+   },
+   {
+    "en": "Stone slabs",
+    "ar": "ألواح حجرية"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K22",
+  "form": "B",
+  "model_id": "elephant_rock",
+  "q_en": "Elephant Rock was shaped by…",
+  "q_ar": "تشكّل جبل الفيل بفعل…",
+  "options": [
+   {
+    "en": "Wind and water erosion",
+    "ar": "التعرية بالرياح والمياه"
+   },
+   {
+    "en": "Nabataean carvers",
+    "ar": "النحّاتين الأنباط"
+   },
+   {
+    "en": "An earthquake",
+    "ar": "زلزال"
+   },
+   {
+    "en": "A meteorite",
+    "ar": "نيزك"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K23",
+  "form": "A",
+  "model_id": "alula_old_town",
+  "q_en": "In AlUla Old Town, the outer walls of the houses also served as…",
+  "q_ar": "في البلدة القديمة بالعلا، كانت الجدران الخارجية للبيوت تعمل أيضًا…",
+  "options": [
+   {
+    "en": "The town's defensive wall",
+    "ar": "سورًا دفاعيًا للبلدة"
+   },
+   {
+    "en": "Water reservoirs",
+    "ar": "خزانات مياه"
+   },
+   {
+    "en": "Market stalls",
+    "ar": "محلات للسوق"
+   },
+   {
+    "en": "Graves",
+    "ar": "مقابر"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K24",
+  "form": "A",
+  "model_id": "hegra_tomb",
+  "q_en": "Inscriptions above Hegra tomb doorways usually record…",
+  "q_ar": "تسجّل النقوش فوق مداخل مقابر الحِجر عادةً…",
+  "options": [
+   {
+    "en": "The owner, date and who may be buried",
+    "ar": "المالك والتاريخ ومن يحق له الدفن"
+   },
+   {
+    "en": "Prayers only",
+    "ar": "أدعية فقط"
+   },
+   {
+    "en": "Trade prices",
+    "ar": "أسعار التجارة"
+   },
+   {
+    "en": "Nothing; they are decorations",
+    "ar": "لا شيء؛ إنها زخارف"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K25",
+  "form": "B",
+  "model_id": "jeddah_entrance",
+  "q_en": "Timber lintels over doors in Al-Balad were used to…",
+  "q_ar": "استُخدمت العتبات الخشبية فوق أبواب البلد لـ…",
+  "options": [
+   {
+    "en": "Carry the wall above the opening",
+    "ar": "حمل الجدار فوق الفتحة"
+   },
+   {
+    "en": "Collect rainwater",
+    "ar": "جمع مياه المطر"
+   },
+   {
+    "en": "Hang lamps",
+    "ar": "تعليق المصابيح"
+   },
+   {
+    "en": "Mark the street number",
+    "ar": "تحديد رقم الشارع"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K26",
+  "form": "B",
+  "model_id": "hegra_tomb",
+  "q_en": "Which civilisation carved the monumental tombs of Hegra?",
+  "q_ar": "أي حضارة نحتت المقابر الضخمة في الحِجر؟",
+  "options": [
+   {
+    "en": "The Nabataeans",
+    "ar": "الأنباط"
+   },
+   {
+    "en": "The Romans",
+    "ar": "الرومان"
+   },
+   {
+    "en": "The Ottomans",
+    "ar": "العثمانيون"
+   },
+   {
+    "en": "The Pharaohs",
+    "ar": "الفراعنة"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K27",
+  "form": "B",
+  "model_id": "oasis",
+  "q_en": "What is the main crop of the AlUla oasis?",
+  "q_ar": "ما المحصول الرئيس في واحة العلا؟",
+  "options": [
+   {
+    "en": "Date palms",
+    "ar": "النخيل"
+   },
+   {
+    "en": "Rice",
+    "ar": "الأرز"
+   },
+   {
+    "en": "Coffee",
+    "ar": "البن"
+   },
+   {
+    "en": "Cotton",
+    "ar": "القطن"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "K28",
+  "form": "B",
+  "model_id": "jeddah_albalad",
+  "q_en": "For centuries Jeddah's port mainly received…",
+  "q_ar": "استقبل ميناء جدة لقرون أساسًا…",
+  "options": [
+   {
+    "en": "Pilgrims travelling to Makkah",
+    "ar": "الحجاج المتجهين إلى مكة"
+   },
+   {
+    "en": "Oil tankers",
+    "ar": "ناقلات النفط"
+   },
+   {
+    "en": "Only fishing boats",
+    "ar": "قوارب الصيد فقط"
+   },
+   {
+    "en": "Roman legions",
+    "ar": "الجيوش الرومانية"
    }
   ],
   "answer": 0

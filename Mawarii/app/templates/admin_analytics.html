@@ -6,7 +6,7 @@
     <!-- Header -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="display-5 fw-bold" style="color: #DAA520;">
+            <h1 class="display-5 fw-bold" style="color: #E0A33A;">
                 <i class="bi bi-graph-up"></i> 
                 {% if current_lang == 'en' %}Admin Analytics Dashboard{% else %}لوحة تحليل البيانات للمشرف{% endif %}
             </h1>
@@ -350,12 +350,12 @@
             datasets: [{
                 label: '{% if current_lang == 'en' %}Interactions per Day{% else %}التفاعلات في اليوم{% endif %}',
                 data: counts.reverse(),
-                borderColor: '#DAA520',
+                borderColor: '#E0A33A',
                 backgroundColor: 'rgba(218, 165, 32, 0.1)',
                 borderWidth: 2,
                 fill: true,
                 tension: 0.4,
-                pointBackgroundColor: '#DAA520',
+                pointBackgroundColor: '#E0A33A',
                 pointBorderColor: '#fff',
                 pointRadius: 4,
                 pointHoverRadius: 6

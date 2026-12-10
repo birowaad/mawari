@@ -23,7 +23,7 @@
 
     <!-- City 3D Model Viewer - Qasr al-Farid -->
     <div class="card shadow-lg border-0 rounded-4 mb-4 overflow-hidden">
-        <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #8B6914, #DAA520); color: white;">
+        <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #8B6914, #E0A33A); color: white;">
             <h5 class="mb-0"><i class="bi bi-building"></i> 🏛️ {% if current_lang == 'en' %}Qasr al-Farid - 3D Model{% else %}قصر الفريد - النموذج ثلاثي الأبعاد{% endif %}</h5>
         </div>
         <div class="card-body p-0">
@@ -37,7 +37,7 @@
                     camera-controls
                     auto-rotate
                     style="width:100%; height:450px; background: #2a2a2a;">
-                    <button slot="ar-button" style="background: linear-gradient(135deg, #DAA520, #B8860B); border: none; color: white; padding: 10px 20px; border-radius: 30px;">
+                    <button slot="ar-button" style="background: linear-gradient(135deg, #E0A33A, #B97F1E); border: none; color: white; padding: 10px 20px; border-radius: 30px;">
                         🕶️ {% if current_lang == 'en' %}View in AR{% else %}عرض بالواقع المعزز{% endif %}
                     </button>
                 </model-viewer>
@@ -197,7 +197,7 @@
 
     <!-- AI Assistant Panel -->
     <div class="card shadow-lg border-0 rounded-4 mb-4">
-        <div class="card-header" style="background: linear-gradient(135deg, #8B6914, #DAA520); color: white;">
+        <div class="card-header" style="background: linear-gradient(135deg, #8B6914, #E0A33A); color: white;">
             <h5 class="mb-0"><i class="bi bi-robot"></i> 🤖 {% if current_lang == 'en' %}AI Heritage Assistant{% else %}مساعد التراث الذكي{% endif %}</h5>
         </div>
         <div class="card-body" id="aiPanel">
@@ -332,7 +332,7 @@
             container.innerHTML = `<iframe src="https://sketchfab.com/models/${m.url}/embed?ui_ar=1" allow="autoplay; fullscreen; xr-spatial-tracking" style="width:100%;height:450px;border:0"></iframe>`;
         } else {
             container.innerHTML = `<model-viewer src="${m.url}" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate style="width:100%; height:450px; background: #2a2a2a;">
-                <button slot="ar-button" style="background: #DAA520; border: none; color: white; padding: 10px 20px; border-radius: 30px;">🕶️ ${currentLang === 'en' ? 'View in AR' : 'عرض بالواقع المعزز'}</button>
+                <button slot="ar-button" style="background: #E0A33A; border: none; color: white; padding: 10px 20px; border-radius: 30px;">🕶️ ${currentLang === 'en' ? 'View in AR' : 'عرض بالواقع المعزز'}</button>
             </model-viewer>`;
         }
         
@@ -438,8 +438,8 @@
             toast.style.fontWeight = 'bold';
             document.body.appendChild(toast);
         }
-        if (type === 'success') toast.style.background = '#28a745';
-        else if (type === 'achievement') toast.style.background = 'linear-gradient(135deg, #DAA520, #B8860B)';
+        if (type === 'success') toast.style.background = '#B85C38';
+        else if (type === 'achievement') toast.style.background = 'linear-gradient(135deg, #E0A33A, #B97F1E)';
         else toast.style.background = '#17a2b8';
         toast.textContent = msg;
         toast.style.display = 'block';
@@ -485,18 +485,18 @@
         box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     }
     .btn-warning {
-        background: linear-gradient(135deg, #DAA520, #B8860B);
+        background: linear-gradient(135deg, #E0A33A, #B97F1E);
         border: none;
         color: white;
     }
     .btn-warning:hover {
-        background: linear-gradient(135deg, #B8860B, #8B6914);
+        background: linear-gradient(135deg, #B97F1E, #8B6914);
     }
     model-viewer {
         --poster-color: #1a1a1a;
     }
     .bg-gradient {
-        background: linear-gradient(135deg, #8B6914, #DAA520);
+        background: linear-gradient(135deg, #8B6914, #E0A33A);
     }
 </style>
 {% endblock %}

@@ -107,5 +107,108 @@
    "ar": "سأستخدم هذه الاقتراحات في زيارة حقيقية."
   }
  ],
- "note": "SUS: Brooke (1996). For publication, use the validated Arabic SUS (AlGhannam et al., 2018). Recommender items adapted from ResQue (Pu, Chen & Hu, 2011)."
+ "note": "SUS: Brooke (1996). For publication, use the validated Arabic SUS (AlGhannam et al., 2018). Recommender items adapted from ResQue (Pu, Chen & Hu, 2011). Heritage awareness (perceived knowledge k_* and attitude a_*), immersion, gamification and agent items were written for this study; report their reliability (Cronbach's alpha) from the pilot.",
+ "awareness": [
+  {
+   "id": "AW_k_sites",
+   "en": "I know the main heritage sites of AlUla.",
+   "ar": "أعرف أهم المواقع التراثية في العلا."
+  },
+  {
+   "id": "AW_k_nabataeans",
+   "en": "I can explain who the Nabataeans were.",
+   "ar": "أستطيع أن أشرح من هم الأنباط."
+  },
+  {
+   "id": "AW_k_trade",
+   "en": "I understand why AlUla was important for ancient trade.",
+   "ar": "أفهم لماذا كانت العلا مهمة للتجارة قديمًا."
+  },
+  {
+   "id": "AW_k_houses",
+   "en": "I can describe how traditional houses suited the desert climate.",
+   "ar": "أستطيع وصف كيف تلاءمت البيوت التقليدية مع مناخ الصحراء."
+  },
+  {
+   "id": "AW_a_identity",
+   "en": "I feel that AlUla's heritage is part of our national identity.",
+   "ar": "أشعر أن تراث العلا جزء من هويتنا الوطنية."
+  },
+  {
+   "id": "AW_a_learn",
+   "en": "I am interested in learning more about Saudi heritage.",
+   "ar": "أرغب في تعلم المزيد عن التراث السعودي."
+  },
+  {
+   "id": "AW_a_visit",
+   "en": "I would like to visit AlUla's heritage sites.",
+   "ar": "أرغب في زيارة المواقع التراثية في العلا."
+  },
+  {
+   "id": "AW_a_preserve",
+   "en": "Preserving heritage sites is important to me.",
+   "ar": "الحفاظ على المواقع التراثية مهم بالنسبة لي."
+  }
+ ],
+ "immersion": [
+  {
+   "id": "IM_real",
+   "en": "The heritage objects felt as if they were really in front of me.",
+   "ar": "شعرت كأن القطع التراثية أمامي فعلًا."
+  },
+  {
+   "id": "IM_time",
+   "en": "I lost track of time while exploring.",
+   "ar": "فقدت الإحساس بالوقت أثناء الاستكشاف."
+  },
+  {
+   "id": "IM_involved",
+   "en": "I felt deeply involved in the tour.",
+   "ar": "شعرت بانغماس كبير في الجولة."
+  },
+  {
+   "id": "IM_ar_real",
+   "en": "Seeing objects in AR made the heritage feel more real.",
+   "ar": "جعلني عرض المجسمات بالواقع المعزز أشعر بأن التراث أكثر واقعية."
+  }
+ ],
+ "gamification": [
+  {
+   "id": "GM_points",
+   "en": "Points and levels motivated me to explore more.",
+   "ar": "حفّزتني النقاط والمستويات على استكشاف المزيد."
+  },
+  {
+   "id": "GM_quests",
+   "en": "I wanted to complete the quests.",
+   "ar": "رغبت في إكمال المهام."
+  },
+  {
+   "id": "GM_badges",
+   "en": "Badges made the tour more enjoyable.",
+   "ar": "جعلت الأوسمة الجولة أكثر متعة."
+  }
+ ],
+ "agent": [
+  {
+   "id": "AG_helpful",
+   "en": "Sana's messages were helpful.",
+   "ar": "كانت رسائل سنا مفيدة."
+  },
+  {
+   "id": "AG_timing",
+   "en": "Sana's suggestions came at the right time.",
+   "ar": "جاءت اقتراحات سنا في الوقت المناسب."
+  },
+  {
+   "id": "AG_answers",
+   "en": "Sana's answers to my questions were useful.",
+   "ar": "كانت إجابات سنا عن أسئلتي مفيدة."
+  },
+  {
+   "id": "AG_again",
+   "en": "I would like a guide like Sana on a real visit.",
+   "ar": "أرغب في مرشد مثل سنا في زيارة حقيقية."
+  }
+ ]
 }

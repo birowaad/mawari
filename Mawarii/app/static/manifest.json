@@ -1,11 +1,11 @@
 {
-  "name": "Mawari - AlUla Heritage",
-  "short_name": "Mawari AR",
-  "description": "استكشف تراث وتاريخ العلا بالواقع المعزز",
+  "name": "Athar – Adaptive AR Heritage",
+  "short_name": "Athar أثر",
+  "description": "رفيقك الذكي في رحلة التراث بالواقع المعزز",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf8f0",
-  "theme_color": "#DAA520",
+  "background_color": "#FBF6EE",
+  "theme_color": "#221B45",
   "orientation": "portrait",
   "icons": [
     {

@@ -3,7 +3,7 @@
 {% block content %}
 <div class="container-fluid p-0">
     <!-- Hero Section -->
-    <div class="text-center py-5" style="background: linear-gradient(135deg, #2E8B57, #1F6B43);">
+    <div class="text-center py-5" style="background: linear-gradient(135deg, #B85C38, #8E4426);">
         <h1 class="display-5 fw-bold text-white">
             🏛️🏜️ {% if current_lang == 'en' %}AlUla Immersive Heritage{% else %}التراث الغامر في العلا{% endif %}
         </h1>
@@ -19,10 +19,10 @@
                 <!-- اختيار التجربة: أزرار للتبديل بين النموذجين -->
                 <!-- =========================================================== -->
                 <div class="d-flex justify-content-center gap-3 mb-4">
-                    <button id="selectHegraBtn" class="btn btn-outline-light rounded-pill px-4 active" style="border-color: #DAA520; color: #DAA520;">
+                    <button id="selectHegraBtn" class="btn btn-outline-light rounded-pill px-4 active" style="border-color: #E0A33A; color: #E0A33A;">
                         🏛️ {% if current_lang == 'en' %}Hegra Tomb{% else %}مقبرة الحجر{% endif %}
                     </button>
-                    <button id="selectDesertBtn" class="btn btn-outline-light rounded-pill px-4" style="border-color: #DAA520; color: #DAA520;">
+                    <button id="selectDesertBtn" class="btn btn-outline-light rounded-pill px-4" style="border-color: #E0A33A; color: #E0A33A;">
                         🏜️ {% if current_lang == 'en' %}Desert Cliff{% else %}منحدر صحراوي{% endif %}
                     </button>
                 </div>
@@ -44,10 +44,9 @@
                     </div>
 
                     <div class="d-grid gap-2 mb-4">
-                        <a href="https://go.echo3d.com/9VYO" 
-                           target="_blank"
+                        <a href="{{ url_for('ar_public', model_id='qasr_al_farid') }}"
                            class="btn btn-success btn-lg rounded-pill py-3" 
-                           style="background: linear-gradient(135deg, #28a745, #20c997); font-size: 1.2rem; font-weight: bold;">
+                           style="background: linear-gradient(135deg, #B85C38, #E0A33A); font-size: 1.2rem; font-weight: bold;">
                             <i class="bi bi-vr"></i> 🕶️ 
                             {% if current_lang == 'en' %}Experience Hegra Tomb in AR{% else %}جرب مقبرة الحجر بالواقع المعزز{% endif %}
                         </a>
@@ -71,8 +70,7 @@
                     </div>
 
                     <div class="d-grid gap-2 mb-4">
-                        <a href="https://go.echo3d.com/mEB1" 
-                           target="_blank"
+                        <a href="{{ url_for('ar_public', model_id='desert_cliff') }}"
                            class="btn btn-info btn-lg rounded-pill py-3" 
                            style="background: linear-gradient(135deg, #0ea5e9, #0284c7); font-size: 1.2rem; font-weight: bold; color: white;">
                             <i class="bi bi-vr"></i> 🕶️ 
@@ -95,7 +93,7 @@
                             {% if current_lang == 'en' %}Scan to View on Mobile{% else %}امسح للعرض على الجوال{% endif %}
                         </h5>
                         <div class="d-flex justify-content-center">
-                            <img id="qrCodeImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://go.echo3d.com/9VYO&choe=UTF-8" 
+                            <img id="qrCodeImage" src="{{ url_for('ar_qrcode', model_id='qasr_al_farid') }}" 
                                  alt="QR Code" 
                                  style="width: 150px; height: 150px;">
                         </div>
@@ -119,23 +117,25 @@
     const qrImage = document.getElementById('qrCodeImage');
     const qrText = document.getElementById('qrCodeText');
 
-    const HEGRA_URL = 'https://go.echo3d.com/9VYO';
-    const DESERT_URL = 'https://go.echo3d.com/mEB1';
+    // Own AR pages (echo3D links removed: 'Not enough credits left')
+    const HEGRA_QR = "{{ url_for('ar_qrcode', model_id='qasr_al_farid') }}";
+    const DESERT_QR = "{{ url_for('ar_qrcode', model_id='desert_cliff') }}";
+    const currentLang = '{{ current_lang }}';
 
     function setActiveButton(active, inactive) {
         active.classList.add('active');
-        active.style.color = '#DAA520';
-        active.style.borderColor = '#DAA520';
+        active.style.color = '#E0A33A';
+        active.style.borderColor = '#E0A33A';
         active.style.backgroundColor = 'rgba(218, 165, 32, 0.1)';
         
         inactive.classList.remove('active');
-        inactive.style.color = '#DAA520';
-        inactive.style.borderColor = '#DAA520';
+        inactive.style.color = '#E0A33A';
+        inactive.style.borderColor = '#E0A33A';
         inactive.style.backgroundColor = 'transparent';
     }
 
     function updateQRCode(url, isHegra) {
-        qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}&choe=UTF-8`;
+        qrImage.src = url;
         if (isHegra) {
             qrText.innerHTML = '📱 ' + (currentLang === 'en' ? 'Scan to experience Hegra Tomb in AR' : 'امسح لتجربة مقبرة الحجر بالواقع المعزز');
         } else {
@@ -147,14 +147,14 @@
         hegraContent.style.display = 'block';
         desertContent.style.display = 'none';
         setActiveButton(hegraBtn, desertBtn);
-        updateQRCode(HEGRA_URL, true);
+        updateQRCode(HEGRA_QR, true);
     });
 
     desertBtn.addEventListener('click', () => {
         hegraContent.style.display = 'none';
         desertContent.style.display = 'block';
         setActiveButton(desertBtn, hegraBtn);
-        updateQRCode(DESERT_URL, false);
+        updateQRCode(DESERT_QR, false);
     });
 </script>
 {% endblock %}

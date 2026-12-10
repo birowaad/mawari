@@ -20,7 +20,7 @@ import statsmodels.formula.api as smf
 from statsmodels.stats.multitest import multipletests
 
 TOPICS = ["architecture", "history", "artifacts", "nature", "nabataean",
-          "culture", "epigraphy", "daily_life"]
+          "culture", "epigraphy", "daily_life", "trade"]
 COND_ORDER = ["rule", "static", "adaptive"]
 J = lambda x: json.loads(x) if isinstance(x, str) and x.strip() else {}
 
@@ -76,7 +76,7 @@ def main(folder, include_incomplete=False):
 
     # -------- sample ---------------------------------------------------------
     if not include_incomplete:
-        P = P[P.step == "done"]
+        P = P[P.step.isin(["done", "followup", "finished"])]   # completed the main session
     P = P.rename(columns={"id": "session_id"})
     ids = set(P.session_id)
     E = E[E.session_id.isin(ids)]; I = I[I.session_id.isin(ids)]
@@ -214,6 +214,101 @@ def main(folder, include_incomplete=False):
         rep += ["## Preference-inference accuracy (vs. post-session self-report)", t6.round(3).to_markdown(),
                 f"Inferred vs questionnaire-only (all participants, paired Wilcoxon): "
                 f"{'p=%.4f' % w.pvalue if w else 'too few data'}", ""]
+
+    # -------- heritage awareness, delayed retention, extra scales ------------
+    def cronbach(df_items):
+        d = df_items.dropna()
+        k = d.shape[1]
+        if k < 2 or len(d) < 3: return np.nan
+        return k / (k - 1) * (1 - d.var(ddof=1).sum() / d.sum(axis=1).var(ddof=1))
+    if "awareness_pre" in P:
+        apre = P.awareness_pre.map(J).apply(pd.Series).add_suffix("_pre")
+        apost = P.awareness_post.map(J).apply(pd.Series).add_suffix("_post")
+        P = pd.concat([P, apre, apost], axis=1)
+        for sub, pref in [("aw_knowledge", "AW_k_"), ("aw_attitude", "AW_a_")]:
+            for t in ("pre", "post"):
+                cols = [c for c in P.columns if c.startswith(pref) and c.endswith("_" + t)]
+                if cols: P[f"{sub}_{t}"] = P[cols].mean(axis=1)
+        rows = {}
+        for sub in ("aw_knowledge", "aw_attitude"):
+            if f"{sub}_pre" not in P: continue
+            for c in COND_ORDER:
+                d = P[P.condition == c]
+                rows.setdefault(sub + " pre", {})[c] = msd(d[f"{sub}_pre"])
+                rows.setdefault(sub + " post", {})[c] = msd(d[f"{sub}_post"])
+            if P.condition.nunique() > 1 and len(P) > 5:
+                m = smf.ols(f"{sub}_post ~ C(condition) + {sub}_pre", data=P).fit()
+                import statsmodels.api as sm
+                aov = sm.stats.anova_lm(m, typ=2)
+                rows.setdefault(sub + " post", {})["ANCOVA"] = f"F={aov.iloc[0]['F']:.2f}, p={aov.iloc[0]['PR(>F)']:.4f}"
+        t9 = pd.DataFrame(rows).T
+        t9.to_csv(out / "T9_awareness.csv")
+        rep += ["## Heritage awareness (1–5): perceived knowledge and attitude", t9.to_markdown(), ""]
+    if "followup_score" in P and P.followup_score.notna().any():
+        F = P.dropna(subset=["followup_score"]).copy()
+        F["retention"] = F.followup_score - F.post_score
+        t10 = pd.DataFrame({c: {"n": (F.condition == c).sum(), "post": msd(F.loc[F.condition == c, "post_score"]),
+                                "delayed": msd(F.loc[F.condition == c, "followup_score"]),
+                                "retention (delayed−post)": msd(F.loc[F.condition == c, "retention"])}
+                            for c in COND_ORDER}).T
+        t10.to_csv(out / "T10_delayed_retention.csv")
+        rep += ["## Delayed knowledge test (retention)", t10.to_markdown()]
+        if F.condition.nunique() > 1 and len(F) > 5:
+            m = smf.ols("followup_score ~ C(condition) + pre_score", data=F).fit()
+            import statsmodels.api as sm
+            aov = sm.stats.anova_lm(m, typ=2)
+            rep += [f"ANCOVA delayed ~ condition + pre: F={aov.iloc[0]['F']:.2f}, p={aov.iloc[0]['PR(>F)']:.4f}", ""]
+    if "extra_scales" in P:
+        ex = P.extra_scales.map(J).apply(pd.Series)
+        P = pd.concat([P, ex], axis=1)
+        scales = {"immersion": "IM_", "gamification": "GM_", "agent": "AG_", "recommendation (ResQue)": "RQ_"}
+        rows, alphas = {}, {}
+        for name, pref in scales.items():
+            cols = [c for c in P.columns if str(c).startswith(pref)]
+            if not cols: continue
+            P[name] = P[cols].mean(axis=1)
+            alphas[name] = cronbach(P[cols])
+            rows[name] = {c: msd(P.loc[P.condition == c, name]) for c in COND_ORDER}
+            rows[name]["test"] = kruskal_block(P, name)
+        sus_cols = [f"SUS{i}" for i in range(1, 11)]
+        sus = P.sus_answers.map(J).apply(pd.Series)
+        if set(sus_cols) <= set(sus.columns):
+            rec = sus[sus_cols].copy()
+            for i in range(2, 11, 2): rec[f"SUS{i}"] = 6 - rec[f"SUS{i}"]
+            alphas["SUS"] = cronbach(rec)
+        for sub, pref in [("awareness knowledge (pre)", "AW_k_"), ("awareness attitude (pre)", "AW_a_")]:
+            cols = [c for c in P.columns if str(c).startswith(pref) and str(c).endswith("_pre")]
+            if cols: alphas[sub] = cronbach(P[cols])
+        t11 = pd.DataFrame(rows).T
+        t11.to_csv(out / "T11_experience_scales.csv")
+        rep += ["## Immersion, gamification, agent and recommendation scales (1–5)", t11.to_markdown(), "",
+                "Reliability (Cronbach's α): " + ", ".join(f"{k}={v:.2f}" for k, v in alphas.items() if pd.notna(v)), ""]
+
+    # -------- agent and gamification behaviour --------------------------------
+    am = E[E.type == "agent_message"].groupby("session_id").size().rename("agent_messages")
+    resp = E[E.type == "agent_response"].copy()
+    resp["accept"] = resp.payload_d.map(lambda d: d.get("response") == "agent_accept")
+    ar_ = resp.groupby("session_id").accept.mean().rename("agent_accept_rate")
+    aq = E[E.type == "agent_question"].copy()
+    aq["answered"] = aq.payload_d.map(lambda d: bool(d.get("answered")))
+    qn = aq.groupby("session_id").size().rename("questions_asked")
+    qa_ = aq.groupby("session_id").answered.mean().rename("answer_rate")
+    AG = pd.concat([am, ar_, qn, qa_], axis=1).join(P.set_index("session_id")[["condition"] + [c for c in ["game_points", "badges", "quests_done"] if c in P]], how="right")
+    AG[["agent_messages", "questions_asked"]] = AG[["agent_messages", "questions_asked"]].fillna(0)
+    gcols = [c for c in ["agent_messages", "agent_accept_rate", "questions_asked", "answer_rate", "game_points", "badges", "quests_done"] if c in AG]
+    t12 = pd.DataFrame({c: {k: msd(AG.loc[AG.condition == c, k]) for k in gcols} for c in COND_ORDER})
+    t12["test"] = [kruskal_block(AG, k) for k in gcols]
+    t12.to_csv(out / "T12_agent_gamification.csv")
+    rep += ["## Guide agent and gamification behaviour", t12.to_markdown(), ""]
+    cors = []
+    for a_, b_ in [("game_points", "gain"), ("immersion", "gain"), ("agent_accept_rate", "gain")]:
+        src = P.set_index("session_id").join(AG[[c for c in ["agent_accept_rate"] if c in AG]], how="left") if a_ == "agent_accept_rate" else P
+        if a_ in src and b_ in src:
+            d = src[[a_, b_]].dropna()
+            if len(d) > 4:
+                r = stats.spearmanr(d[a_], d[b_]); cors.append(f"- {a_} ↔ {b_}: ρ={r.correlation:.2f}, p={r.pvalue:.4f} (n={len(d)})")
+    if cors:
+        rep += ["Correlations (associations, not causal effects):"] + cors + [""]
 
     # -------- technical performance per device --------------------------------
     if len(PF):

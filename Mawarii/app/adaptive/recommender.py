@@ -16,11 +16,19 @@ from __future__ import annotations
 import json, math
 import numpy as np
 
-# First six match the questionnaire (preferences.html); the last two can only
+# First six match the questionnaire; epigraphy, daily_life and trade can only
 # be discovered from behaviour, which lets us test interest discovery.
 TOPICS = ["architecture", "history", "artifacts", "nature", "nabataean",
-          "culture", "epigraphy", "daily_life"]
+          "culture", "epigraphy", "daily_life", "trade"]
 MEDIA = ["text", "audio", "hotspot3d", "ar_overlay", "quiz"]
+
+
+def _kg():
+    try:
+        from . import kg
+    except ImportError:          # imported as a top-level module (simulation)
+        import kg
+    return kg
 
 
 # ---------------------------------------------------------------- catalog --
@@ -78,7 +86,7 @@ class AdaptiveLinUCB:
     def __init__(self, catalog: Catalog, prior_topics: dict | None = None,
                  experience: int = 1, time_budget_min: float = 30,
                  alpha=0.4, lam=2.0, beta=0.6, delta=0.15, gamma=0.25,
-                 use_context=True):
+                 eta=0.2, use_context=True, use_kg=True):
         self.c, self.alpha, self.beta = catalog, alpha, beta
         self.delta, self.gamma, self.use_context = delta, gamma, use_context
         d = catalog.dim
@@ -93,6 +101,8 @@ class AdaptiveLinUCB:
         self.experience = experience                      # 1..3
         self.remaining = time_budget_min * 60
         self.seen: list[int] = []
+        self.rewards: dict[int, float] = {}               # idx -> observed reward
+        self.eta, self.use_kg = eta, use_kg
 
     @property
     def theta(self) -> np.ndarray:
@@ -116,8 +126,31 @@ class AdaptiveLinUCB:
                 T = self.c.X[:, :len(TOPICS)]
                 red = (T @ T[self.seen].T).max(axis=1)    # similarity to seen
                 s -= self.gamma * red
+        if self.use_kg and self.rewards:
+            s += self.eta * self.kg_bonus()
         s[self.seen] = -np.inf
         return s
+
+    def kg_bonus(self) -> np.ndarray:
+        """Knowledge-graph term: items related (shared concepts: civilisation,
+        material, route, function...) to content the visitor engaged with."""
+        relatedness = _kg().relatedness
+        liked = [(j, r) for j, r in self.rewards.items() if r >= 0.5]
+        out = np.zeros(len(self.c.items))
+        if not liked:
+            return out
+        mids = [it["model_id"] for it in self.c.items]
+        for i, mi in enumerate(mids):
+            out[i] = max(r * relatedness(mi, mids[j]) for j, r in liked)
+        return out
+
+    def best_link(self, i):
+        """Seen item with the strongest KG link to i (for explanations)."""
+        relatedness = _kg().relatedness
+        mids = [it["model_id"] for it in self.c.items]
+        cands = [(r * relatedness(mids[i], mids[j]), j) for j, r in self.rewards.items()
+                 if r >= 0.5 and mids[j] != mids[i]]
+        return max(cands)[1] if cands and max(cands)[0] > 0 else None
 
     def recommend(self, k=3) -> list[int]:
         """Greedy diversified top-k (MMR): each pick penalises similar items."""
@@ -134,6 +167,7 @@ class AdaptiveLinUCB:
         self.A += np.outer(x, x)
         self.b += reward * x
         self.seen.append(idx)
+        self.rewards[int(idx)] = float(reward)
         self.remaining -= used_sec
 
 

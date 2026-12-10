@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="{{ url_for('static', filename='js/perf_probe.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
+{% set ar = (current_lang == 'ar') %}
+<div class="container my-3" dir="{{ 'rtl' if ar else 'ltr' }}" style="max-width: 900px;">
+  <h4 class="mb-2">{{ m.name_ar if ar else m.name_en }}</h4>
+  {% if m.kind == 'sketchfab' %}
+    <iframe id="sf" src="https://sketchfab.com/models/{{ m.url }}/embed?autostart=1&ui_ar=1&ui_infos=0&ui_watermark=0"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen
+            style="width:100%; height:65vh; border:0; border-radius:12px; background:#111"></iframe>
+    <p class="small text-muted mt-2">{{ 'اضغط على أيقونة AR داخل العارض لعرض المجسم في مكانك.' if ar else 'Tap the AR icon inside the viewer to place the model in your space.' }}</p>
+    <script>
+      HGPerf.start('{{ model_id }}', null);
+      document.getElementById('sf').addEventListener('load', () => HGPerf.iframeLoaded('{{ model_id }}'));
+    </script>
+  {% else %}
+    <model-viewer id="mv" src="{{ m.url }}" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor"
+                  camera-controls auto-rotate shadow-intensity="1" loading="eager"
+                  style="width:100%; height:65vh; background:#222; border-radius:12px;">
+      <button slot="ar-button" class="btn btn-warning btn-lg position-absolute bottom-0 start-50 translate-middle-x mb-3">
+        🕶️ {{ 'اعرضه في مكانك (واقع معزز)' if ar else 'View in your space (AR)' }}
+      </button>
+      <div slot="progress-bar" id="loadMsg" class="position-absolute top-50 start-50 translate-middle text-white small">
+        {{ 'جارٍ تحميل المجسم…' if ar else 'Loading model…' }}
+      </div>
+    </model-viewer>
+    <script>
+      const mv = document.getElementById('mv');
+      HGPerf.start('{{ model_id }}', mv);
+      mv.addEventListener('load', () => { const l = document.getElementById('loadMsg'); if (l) l.remove(); });
+      mv.addEventListener('ar-status', e => {
+        if (e.detail.status === 'failed')
+          alert('{{ "تعذّر تشغيل الواقع المعزز على هذا الجهاز/المتصفح. جرّب Chrome على أندرويد أو Safari على آيفون." if ar else "AR could not start on this device/browser. Try Chrome on Android or Safari on iPhone." }}');
+      });
+    </script>
+  {% endif %}
+  {% if m.credit %}<div class="small text-muted mt-1">3D: {{ m.credit }}</div>{% endif %}
+  {% if m.text_en %}
+  <div class="card card-body mt-3"><p class="mb-0">{{ m.text_ar if ar else m.text_en }}</p></div>
+  {% endif %}
+  <div class="card mt-3 border-warning">
+    <div class="card-header bg-warning fw-bold">{{ 'مقترح لك بعد هذا' if ar else 'Suggested for you next' }}</div>
+    <div class="list-group list-group-flush" id="recs"></div>
+  </div>
+  <script>
+    const AR_LANG = {{ 'true' if ar else 'false' }};
+    const unitId = '{{ model_id }}.intro';
+    async function loadRecs() {
+      const d = await (await fetch('/api/recommendations/v2?k=3&exclude=' + encodeURIComponent(unitId), {credentials:'same-origin'})).json();
+      document.getElementById('recs').innerHTML = d.recommendations.map((r, i) =>
+        `<a class="list-group-item list-group-item-action" href="/explore?open=${encodeURIComponent(r.id)}"
+            onclick="HGTracker.recClick(${d.impression_id}, '${r.id}', ${i})">${AR_LANG ? (r.title_ar || r.title) : r.title}</a>`).join('');
+    }
+    {% if model_id in catalog_models %}HGTracker.startView(unitId);{% endif %}
+    loadRecs();
+  </script>
+  <div class="mt-3 d-flex gap-2 flex-wrap">
+    {% for mid, other in models.items() if mid != model_id %}
+      <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('ar_public', model_id=mid) }}">{{ other.name_ar if ar else other.name_en }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -18,7 +18,7 @@
             </div>
             <!-- AI Agent Badge -->
             <div>
-                <span class="badge bg-gradient" style="background: linear-gradient(135deg, #DAA520, #B8860B); color: white; padding: 8px 16px;">
+                <span class="badge bg-gradient" style="background: linear-gradient(135deg, #E0A33A, #B97F1E); color: white; padding: 8px 16px;">
                     <i class="bi bi-robot"></i> 
                     {% if current_lang == 'en' %}AI Agent Active{% else %}الوكيل الذكي نشط{% endif %}
                 </span>
@@ -41,7 +41,7 @@
     <!-- =========================================================== -->
     <div id="aiRecommendationsSection" class="container my-4" style="display: none;">
         <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
-            <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #DAA520, #B8860B); color: white;">
+            <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #E0A33A, #B97F1E); color: white;">
                 <h5 class="mb-0 py-2">
                     <i class="bi bi-robot"></i> 
                     <span class="en-text">🤖 AI-Powered Recommendations For You</span>
@@ -87,7 +87,7 @@
                     <!-- Stop 1: Qasr al-Farid -->
                     <div class="col-md-4 tour-stop" data-stop-id="1" data-model-id="qasr_al_farid" data-model-name="Qasr al-Farid">
                         <div class="p-3 m-2 border rounded-3 text-center tour-stop-card">
-                            <div class="tour-marker" style="width: 40px; height: 40px; background: #DAA520; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: bold;">1</div>
+                            <div class="tour-marker" style="width: 40px; height: 40px; background: #E0A33A; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: bold;">1</div>
                             <h6 class="mt-2">🏛️ Qasr al-Farid</h6>
                             <p class="small text-muted">The Lonely Castle | 1st Century CE</p>
                             <span class="badge bg-warning text-dark">⭐ Highlight</span>
@@ -181,16 +181,16 @@
                 <!-- Control Panel -->
                 <div class="position-absolute bottom-0 start-0 end-0 p-3 text-center" style="background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.4), transparent); backdrop-filter: blur(8px); border-radius: 0 0 12px 12px;">
                     <div class="d-flex gap-2 justify-content-center flex-wrap">
-                        <button id="playPauseBtn" class="btn btn-gold btn-sm rounded-pill px-3 py-1" onclick="toggleAudioStory()" style="background: linear-gradient(135deg, #DAA520, #B8860B); border: none; color: white;">
+                        <button id="playPauseBtn" class="btn btn-gold btn-sm rounded-pill px-3 py-1" onclick="toggleAudioStory()" style="background: linear-gradient(135deg, #E0A33A, #B97F1E); border: none; color: white;">
                             <i class="bi bi-play-circle-fill"></i> 🎧 Story
                         </button>
-                        <button id="toggleHotspotsBtn" class="btn btn-outline-gold btn-sm rounded-pill px-3 py-1" onclick="toggleHotspots()" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: 1px solid #DAA520; color: #FFF;">
+                        <button id="toggleHotspotsBtn" class="btn btn-outline-gold btn-sm rounded-pill px-3 py-1" onclick="toggleHotspots()" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: 1px solid #E0A33A; color: #FFF;">
                             <i class="bi bi-pin-map"></i> 📍 Hotspots
                         </button>
-                        <button id="toggleAmbientBtn" class="btn btn-outline-gold btn-sm rounded-pill px-3 py-1" onclick="toggleAmbientSound()" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: 1px solid #DAA520; color: #FFF;">
+                        <button id="toggleAmbientBtn" class="btn btn-outline-gold btn-sm rounded-pill px-3 py-1" onclick="toggleAmbientSound()" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: 1px solid #E0A33A; color: #FFF;">
                             <i class="bi bi-volume-up"></i> 🎵 Ambience
                         </button>
-                        <button class="btn btn-outline-gold btn-sm rounded-pill px-3 py-1" onclick="scrollToQR()" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: 1px solid #DAA520; color: #FFF;">
+                        <button class="btn btn-outline-gold btn-sm rounded-pill px-3 py-1" onclick="scrollToQR()" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: 1px solid #E0A33A; color: #FFF;">
                             <i class="bi bi-qr-code"></i> 📱 AR
                         </button>
                     </div>
@@ -206,7 +206,7 @@
     </div>
 
     <!-- Hotspot Info Panel -->
-    <div id="hotspotPanel" class="position-fixed bottom-0 start-0 end-0 p-2" style="display: none; z-index: 1050; background: linear-gradient(135deg, #fff9f0, #fff5e6); border-top: 3px solid #DAA520; transform: translateY(100%); transition: transform 0.3s ease;">
+    <div id="hotspotPanel" class="position-fixed bottom-0 start-0 end-0 p-2" style="display: none; z-index: 1050; background: linear-gradient(135deg, #fff9f0, #fff5e6); border-top: 3px solid #E0A33A; transform: translateY(100%); transition: transform 0.3s ease;">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12">
@@ -226,7 +226,7 @@
     </div>
 
     <!-- Story Panel -->
-    <div id="storyPanel" class="position-fixed bottom-0 start-0 end-0 p-2" style="display: none; z-index: 1050; background: linear-gradient(135deg, #fff9f0, #fff5e6); border-top: 3px solid #DAA520; transform: translateY(100%); transition: transform 0.3s ease;">
+    <div id="storyPanel" class="position-fixed bottom-0 start-0 end-0 p-2" style="display: none; z-index: 1050; background: linear-gradient(135deg, #fff9f0, #fff5e6); border-top: 3px solid #E0A33A; transform: translateY(100%); transition: transform 0.3s ease;">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12">
@@ -362,7 +362,7 @@
         // Highlight active stop
         document.querySelectorAll('.tour-stop').forEach((stop, idx) => {
             if (idx + 1 === stopId) {
-                stop.querySelector('.tour-stop-card').style.border = '2px solid #DAA520';
+                stop.querySelector('.tour-stop-card').style.border = '2px solid #E0A33A';
                 stop.querySelector('.tour-stop-card').style.background = 'rgba(218,165,32,0.1)';
             } else {
                 stop.querySelector('.tour-stop-card').style.border = '1px solid #dee2e6';
@@ -586,7 +586,7 @@
         if (modelType === 'sketchfab') {
             container.innerHTML = `<iframe src="https://sketchfab.com/models/${modelUrl}/embed" frameborder="0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen style="width:100%; height:60vh; min-height:450px; background: #0a0a0a; border-radius: 12px;"></iframe>`;
         } else {
-            container.innerHTML = `<model-viewer src="${modelUrl}" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate style="width:100%; height:60vh; min-height:450px; background: #1a1a1a; border-radius: 12px;"><button slot="ar-button" style="background: #DAA520; border: none; color: white; padding: 8px 16px; border-radius: 30px;">🕶️ View in AR</button></model-viewer>`;
+            container.innerHTML = `<model-viewer src="${modelUrl}" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate style="width:100%; height:60vh; min-height:450px; background: #1a1a1a; border-radius: 12px;"><button slot="ar-button" style="background: #E0A33A; border: none; color: white; padding: 8px 16px; border-radius: 30px;">🕶️ View in AR</button></model-viewer>`;
         }
         
         setTimeout(() => {
@@ -761,7 +761,7 @@
     .btn-gold:hover, .btn-outline-gold:hover { transform: scale(1.05); filter: brightness(1.1); }
     .tour-stop-card { transition: all 0.3s ease; cursor: pointer; }
     .tour-stop-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .bg-gradient { background: linear-gradient(135deg, #DAA520, #B8860B); }
+    .bg-gradient { background: linear-gradient(135deg, #E0A33A, #B97F1E); }
     @media (max-width: 768px) { iframe, model-viewer { height: 45vh !important; min-height: 350px; } }
 </style>
 {% endblock %}

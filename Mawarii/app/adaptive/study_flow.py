@@ -20,8 +20,9 @@ from app import db, User
 HERE = os.path.dirname(__file__)
 KTEST = json.load(open(os.path.join(HERE, "knowledge_test.json"), encoding="utf-8"))
 QUEST = json.load(open(os.path.join(HERE, "questionnaires.json"), encoding="utf-8"))
-STEPS = ["consent", "demographics", "pretest", "explore", "posttest",
-         "questionnaire", "interests", "done"]
+STEPS = ["consent", "demographics", "awareness", "pretest", "explore", "posttest",
+         "questionnaire", "interests", "done", "followup", "finished"]
+FOLLOWUP_DAYS = float(os.environ.get("FOLLOWUP_DAYS", 7))
 EXPLORE_MINUTES = int(os.environ.get("EXPLORE_MINUTES", 20))
 TOPIC_LABELS = {"architecture": ("Architecture", "العمارة"),
                 "history": ("History & stories", "التاريخ والقصص"),
@@ -30,12 +31,15 @@ TOPIC_LABELS = {"architecture": ("Architecture", "العمارة"),
                 "nabataean": ("Nabataean civilisation", "الحضارة النبطية"),
                 "culture": ("Culture & traditions", "الثقافة والتقاليد"),
                 "epigraphy": ("Inscriptions", "النقوش"),
-                "daily_life": ("Daily life in the past", "الحياة اليومية قديمًا")}
+                "daily_life": ("Daily life in the past", "الحياة اليومية قديمًا"),
+                "trade": ("Trade & pilgrimage routes", "التجارة وطرق الحج")}
 
 
 def form_items(s, which):
     form = s.pre_form if which == "pre" else ("B" if s.pre_form == "A" else "A")
-    items = [q for q in KTEST if q["form"] == form]
+    from .study import CATALOG
+    tour = {it["model_id"] for it in CATALOG.items}
+    items = [q for q in KTEST if q["form"] == form and q["model_id"] in tour]
     out = []
     for qi, q in enumerate(items):
         order = list(range(len(q["options"])))
@@ -84,15 +88,28 @@ def register_flow(app):
             while User.query.filter_by(username=code).first():
                 n += 1; code = f"P{n:04d}"
             u = User(username=code, email=f"{code}@study.local", role="user")
-            u.set_password(secrets.token_urlsafe(16))
+            pin = f"{secrets.randbelow(10000):04d}"
+            u.set_password(pin)                         # code + PIN to return for the follow-up test
+            fsession["study_pin"] = pin
             db.session.add(u); db.session.commit()
             login_user(u)
-            s = start_session(u)
+            s = start_session(u, study=True)
             s.pre_form = "A" if s.id % 2 else "B"
             s.step = "consent"
             db.session.commit()
             return redirect(url_for("study_home"))
         return render_template("study.html", step="join", title="Study")
+
+    @app.route("/study/resume", methods=["GET", "POST"])
+    def study_resume():
+        err = None
+        if request.method == "POST":
+            u = User.query.filter_by(username=request.form.get("code", "").strip().upper()).first()
+            if u and u.check_password(request.form.get("pin", "").strip()):
+                login_user(u)
+                return redirect(url_for("study_home"))
+            err = True
+        return render_template("study.html", step="resume", title="Study", err=err)
 
     @app.route("/study")
     @login_required
@@ -101,10 +118,14 @@ def register_flow(app):
         if s is None:
             return redirect(url_for("study_join"))
         lang = fsession.get("language", "en")
-        ctx = dict(step=s.step, s=s, lang=lang, title="Study",
+        if s.step == "done" and s.ended_at and \
+                (datetime.utcnow() - s.ended_at).total_seconds() >= FOLLOWUP_DAYS * 86400:
+            s.step = "followup"; db.session.commit()
+        ctx = dict(step=s.step, s=s, lang=lang, title="Study", pin=fsession.get("study_pin"),
+                   followup_days=int(FOLLOWUP_DAYS),
                    explore_minutes=EXPLORE_MINUTES, quest=QUEST,
                    topics=TOPIC_LABELS)
-        if s.step in ("pretest", "posttest"):
+        if s.step in ("pretest", "posttest", "followup"):
             ctx["form"], ctx["items"] = form_items(s, "pre" if s.step == "pretest" else "post")
         if s.step == "explore":
             return redirect(url_for("study_explore"))
@@ -139,6 +160,9 @@ def register_flow(app):
             s.prior = json.dumps(prior_from_user(u))
             s.experience = EXP.get(u.experience_level, 1)
             s.time_budget_min = EXPLORE_MINUTES
+            return advance(s, "awareness")
+        if step == "awareness":
+            s.awareness_pre = json.dumps({q["id"]: int(f.get(q["id"], 3)) for q in QUEST["awareness"]})
             return advance(s, "pretest")
         if step in ("pretest", "posttest"):
             _, items = form_items(s, "pre" if step == "pretest" else "post")
@@ -153,11 +177,20 @@ def register_flow(app):
             rq = {q["id"]: int(f.get(q["id"], 3)) for q in QUEST["resque"]}
             s.sus_answers, s.sus_score = json.dumps(sus), sus_score(sus)
             s.resque_answers = json.dumps(rq)
+            s.awareness_post = json.dumps({q["id"]: int(f.get(q["id"], 3)) for q in QUEST["awareness"]})
+            s.extra_scales = json.dumps({q["id"]: int(f.get(q["id"], 3))
+                                         for k in ("immersion", "gamification", "agent") for q in QUEST[k]})
             return advance(s, "interests")
         if step == "interests":
             s.post_interests = json.dumps({t: int(f.get(t, 3)) for t in TOPIC_LABELS})
             s.ended_at = datetime.utcnow()
             return advance(s, "done")
+        if step == "followup":
+            _, items = form_items(s, "post")
+            answers, score = score_test(items, f)
+            s.followup_answers, s.followup_score = json.dumps(answers), score
+            s.followup_at = datetime.utcnow()
+            return advance(s, "finished")
         abort(400)
 
     @app.route("/study/explore")
@@ -183,8 +216,7 @@ def register_flow(app):
         return redirect(url_for("study_home"))
 
     @app.route("/explore")
-    @login_required
     def free_explore():
-        """Same interface outside the study (demo / public use)."""
+        """Same interface outside the study (public; guest account created on first use)."""
         return render_template("explore.html", title="Explore AlUla",
                                remaining_sec=0, study_mode=False)

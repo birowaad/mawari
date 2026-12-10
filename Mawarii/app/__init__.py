@@ -144,7 +144,13 @@ def create_app():
     
     # App config
     app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or os.urandom(32).hex()
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
+    # DATABASE_URL (e.g. Render PostgreSQL) keeps study data across redeploys;
+    # without it the local SQLite file is used (wiped on every Render deploy).
+    db_url = os.environ.get('DATABASE_URL', 'sqlite:///users.db')
+    if db_url.startswith('postgres://'):
+        db_url = db_url.replace('postgres://', 'postgresql://', 1)
+    app.config['SQLALCHEMY_DATABASE_URI'] = db_url
+    app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {'pool_pre_ping': True}
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 

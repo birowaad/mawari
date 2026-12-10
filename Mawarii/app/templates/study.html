@@ -12,18 +12,28 @@
   </div>
 {% endmacro %}
 <div class="container my-4" style="max-width: 760px;" dir="{{ 'rtl' if ar else 'ltr' }}">
-  {% if step != 'join' and step != 'done' %}
-  {% set steps = ['consent','demographics','pretest','explore','posttest','questionnaire','interests'] %}
+  {% if step not in ['join', 'done', 'resume', 'finished'] %}
+  {% set steps = ['consent','demographics','awareness','pretest','explore','posttest','questionnaire','interests','followup'] %}
   <div class="progress mb-3" style="height: 6px;">
     <div class="progress-bar bg-warning" style="width: {{ (steps.index(step) / steps|length * 100)|round }}%"></div>
   </div>
   {% endif %}
 
   {% if step == 'join' %}
-  <h3>{{ t('HeritageGuide.AI user study', 'دراسة مستخدمي HeritageGuide.AI') }}</h3>
+  <h3>{{ t('Athar user study', 'دراسة مستخدمي Athar') }}</h3>
   <p>{{ t('You will receive an anonymous participant code. No name or email is collected.',
           'ستحصل على رمز مشارك مجهول الهوية. لا يُجمع اسم أو بريد إلكتروني.') }}</p>
   <form method="post"><button class="btn btn-warning">{{ t('Start', 'ابدأ') }}</button></form>
+  <p class="mt-3 small"><a href="{{ url_for('study_resume') }}">{{ t('Already have a code? Continue here.', 'لديك رمز مشاركة؟ تابعي من هنا.') }}</a></p>
+
+  {% elif step == 'resume' %}
+  <h4>{{ t('Continue the study', 'متابعة الدراسة') }}</h4>
+  {% if err %}<div class="alert alert-danger">{{ t('Code or PIN not recognised.', 'الرمز أو الرقم السري غير صحيح.') }}</div>{% endif %}
+  <form method="post" style="max-width:300px">
+    <input name="code" class="form-control mb-2" placeholder="P0001" required>
+    <input name="pin" class="form-control mb-2" placeholder="PIN" inputmode="numeric" required>
+    <button class="btn btn-warning">{{ t('Continue', 'متابعة') }}</button>
+  </form>
 
   {% elif step == 'consent' %}
   <h4>{{ t('Information and consent', 'المعلومات والموافقة') }}</h4>
@@ -37,6 +47,9 @@
             'يسجّل التطبيق طريقة استخدامك له (المحتوى الذي تفتحه ومدته وتفاعلاتك مع المجسمات). ترتبط البيانات برمزك المجهول فقط ('
             ~ current_user.username ~ '). المشاركة طوعية ويمكنك التوقف في أي وقت.') }}</p>
   </div>
+  {% if pin %}<div class="alert alert-warning"><b>{{ t('Write this down:', 'احتفظي بهذه البيانات:') }}</b>
+    {{ t('participant code', 'رمز المشاركة') }} <b>{{ current_user.username }}</b> · PIN <b>{{ pin }}</b>.
+    {{ t('You will need them for a short follow-up quiz after ' ~ followup_days ~ ' days.', 'ستحتاجينها لاختبار متابعة قصير بعد ' ~ followup_days ~ ' أيام.') }}</div>{% endif %}
   <form method="post" action="{{ url_for('study_submit', step='consent') }}">
     <label class="form-label">{{ t('Age group', 'الفئة العمرية') }}</label>
     <select name="age_group" class="form-select mb-3" required onchange="document.getElementById('guard').style.display = this.value==='under18' ? 'block':'none'">
@@ -85,8 +98,15 @@
     <button class="btn btn-warning">{{ t('Continue', 'متابعة') }}</button>
   </form>
 
-  {% elif step in ['pretest', 'posttest'] %}
-  <h4>{{ t('Knowledge quiz', 'اختبار معرفي') }} ({{ t('Part 1','الجزء 1') if step=='pretest' else t('Part 2','الجزء 2') }})</h4>
+  {% elif step == 'awareness' %}
+  <h4>{{ t('Your awareness of AlUla heritage', 'وعيك بتراث العلا') }}</h4>
+  <form method="post" action="{{ url_for('study_submit', step='awareness') }}">
+    {% for q in quest.awareness %}<div class="mb-2"><div>{{ q.ar if ar else q.en }}</div>{{ likert(q.id, quest.scale_ar if ar else quest.scale_en) }}</div>{% endfor %}
+    <button class="btn btn-warning mt-2">{{ t('Continue', 'متابعة') }}</button>
+  </form>
+
+  {% elif step in ['pretest', 'posttest', 'followup'] %}
+  <h4>{{ t('Knowledge quiz', 'اختبار معرفي') }} ({{ t('Part 1','الجزء 1') if step=='pretest' else (t('Part 2','الجزء 2') if step=='posttest' else t('Follow-up','المتابعة')) }})</h4>
   <p class="text-muted small">{{ t('Choose the best answer. If you do not know, choose "I don\'t know".', 'اختر الإجابة الصحيحة. إن لم تعرف فاختر «لا أعرف».') }}</p>
   <form method="post" action="{{ url_for('study_submit', step=step) }}">
     {% for q in items %}
@@ -108,6 +128,14 @@
     {% for q in quest.sus %}<div class="mb-2"><div>{{ q.ar if ar else q.en }}</div>{{ likert(q.id, quest.scale_ar if ar else quest.scale_en) }}</div>{% endfor %}
     <h6 class="mt-4">{{ t('B. The suggested content', 'ب. المحتوى المقترح') }}</h6>
     {% for q in quest.resque %}<div class="mb-2"><div>{{ q.ar if ar else q.en }}</div>{{ likert(q.id, quest.scale_ar if ar else quest.scale_en) }}</div>{% endfor %}
+    <h6 class="mt-4">{{ t('C. Immersion', 'ج. الانغماس') }}</h6>
+    {% for q in quest.immersion %}<div class="mb-2"><div>{{ q.ar if ar else q.en }}</div>{{ likert(q.id, quest.scale_ar if ar else quest.scale_en) }}</div>{% endfor %}
+    <h6 class="mt-4">{{ t('D. Points, quests and badges', 'د. النقاط والمهام والأوسمة') }}</h6>
+    {% for q in quest.gamification %}<div class="mb-2"><div>{{ q.ar if ar else q.en }}</div>{{ likert(q.id, quest.scale_ar if ar else quest.scale_en) }}</div>{% endfor %}
+    <h6 class="mt-4">{{ t('E. Sana, the guide', 'هـ. المرشدة سنا') }}</h6>
+    {% for q in quest.agent %}<div class="mb-2"><div>{{ q.ar if ar else q.en }}</div>{{ likert(q.id, quest.scale_ar if ar else quest.scale_en) }}</div>{% endfor %}
+    <h6 class="mt-4">{{ t('F. Your awareness of AlUla heritage now', 'و. وعيك بتراث العلا الآن') }}</h6>
+    {% for q in quest.awareness %}<div class="mb-2"><div>{{ q.ar if ar else q.en }}</div>{{ likert(q.id, quest.scale_ar if ar else quest.scale_en) }}</div>{% endfor %}
     <button class="btn btn-warning mt-2">{{ t('Continue', 'متابعة') }}</button>
   </form>
 
@@ -124,8 +152,12 @@
   {% elif step == 'done' %}
   <div class="text-center py-5">
     <h3>{{ t('Thank you!', 'شكرًا لك!') }}</h3>
-    <p>{{ t('Your participant code is', 'رمز المشاركة الخاص بك هو') }} <strong>{{ current_user.username }}</strong></p>
+    <p>{{ t('Your participant code is', 'رمز المشاركة الخاص بك هو') }} <strong>{{ current_user.username }}</strong>{% if pin %} · PIN <strong>{{ pin }}</strong>{% endif %}</p>
+    <p class="text-muted">{{ t('Please come back in ' ~ followup_days ~ ' days for a 3-minute follow-up quiz:', 'نرجو العودة بعد ' ~ followup_days ~ ' أيام لاختبار متابعة مدته 3 دقائق:') }}
+      <a href="{{ url_for('study_resume', _external=True) }}">{{ url_for('study_resume', _external=True) }}</a></p>
   </div>
+  {% elif step == 'finished' %}
+  <div class="text-center py-5"><h3>{{ t('All done – thank you!', 'اكتملت المشاركة – شكرًا لك!') }}</h3></div>
   {% endif %}
 </div>
 {% endblock %}

@@ -1,4 +1,4 @@
-/* HeritageGuide.AI technical performance probe.
+/* Athar technical performance probe.
  * For every model shown it records, per device:
  *   - model load time (ms) from src assignment to model-viewer 'load'
  *   - rendering frame rate over a 10 s window after load (mean, 5th percentile, min 1-s FPS)
