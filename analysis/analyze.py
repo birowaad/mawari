@@ -284,6 +284,109 @@ def main(folder, include_incomplete=False):
         rep += ["## Immersion, gamification, agent and recommendation scales (1–5)", t11.to_markdown(), "",
                 "Reliability (Cronbach's α): " + ", ".join(f"{k}={v:.2f}" for k, v in alphas.items() if pd.notna(v)), ""]
 
+    # -------- cognitive load (0–10), Bloom levels, normalised gain -----------
+    if "extra_scales" in P:
+        for name, pref in [("CL intrinsic", "CL_i"), ("CL extraneous", "CL_e"), ("CL germane", "CL_g")]:
+            cols = [c for c in P.columns if str(c).startswith(pref)]
+            if cols:
+                P[name] = P[cols].mean(axis=1)
+        cl = [n for n in ("CL intrinsic", "CL extraneous", "CL germane") if n in P]
+        if cl:
+            t12 = pd.DataFrame({n: dict({c: msd(P.loc[P.condition == c, n]) for c in COND_ORDER},
+                                        test=kruskal_block(P, n),
+                                        alpha=round(cronbach(P[[c for c in P.columns if str(c).startswith('CL_' + n.split()[1][0])]]), 2))
+                                for n in cl}).T
+            t12.to_csv(out / "T12_cognitive_load.csv")
+            rep += ["## Cognitive load (0–10)", t12.to_markdown(), ""]
+    P["norm_gain"] = np.where(P.pre_score < 100, (P.post_score - P.pre_score) / (100 - P.pre_score), np.nan)
+    for t in ("pre", "post", "followup"):
+        col = f"{t}_answers"
+        if col in P:
+            b = P[col].map(lambda x: J(x).get("_bloom", {})).apply(pd.Series)
+            for lv in b.columns:
+                P[f"{t}_{lv}"] = b[lv]
+    rows = {}
+    for lab, col in [("normalised gain g", "norm_gain"), ("post: remember", "post_remember"),
+                     ("post: understand", "post_understand"), ("pre: understand", "pre_understand")]:
+        if col in P and P[col].notna().any():
+            rows[lab] = dict({c: msd(P.loc[P.condition == c, col]) for c in COND_ORDER}, test=kruskal_block(P, col))
+    if rows:
+        t13 = pd.DataFrame(rows).T
+        t13.to_csv(out / "T13_bloom_gain.csv")
+        rep += ["## Knowledge by Bloom level and normalised gain", t13.to_markdown(), ""]
+
+    # -------- metacognitive calibration (confidence vs accuracy) ------------
+    kpath = Path(__file__).resolve().parent.parent / "Mawarii/app/adaptive/knowledge_test.json"
+    KEY = {q["id"]: q["answer"] for q in json.load(open(kpath, encoding="utf-8"))} if kpath.exists() else {}
+
+    def calib(ans_json):
+        a = J(ans_json); conf = a.get("_conf", {})
+        pairs = [((conf[i] - 1) / 3.0, int(a.get(i) == KEY[i])) for i in conf
+                 if conf.get(i) is not None and i in KEY]
+        if len(pairs) < 3:
+            return pd.Series({"bias": np.nan, "gamma": np.nan, "brier": np.nan})
+        c = np.array([p[0] for p in pairs]); k = np.array([p[1] for p in pairs])
+        conc = disc = 0                                  # Goodman–Kruskal gamma
+        for i in range(len(c)):
+            for j in range(i + 1, len(c)):
+                s = np.sign(c[i] - c[j]) * np.sign(k[i] - k[j])
+                conc += s > 0; disc += s < 0
+        g = (conc - disc) / (conc + disc) if conc + disc else np.nan
+        cp = 0.25 + 0.75 * c                             # confidence as probability 25–100 %
+        return pd.Series({"bias": cp.mean() - k.mean(), "gamma": g, "brier": ((cp - k) ** 2).mean()})
+    if KEY:
+        rows = {}
+        for t in ("pre", "post", "followup"):
+            col = f"{t}_answers"
+            if col not in P: continue
+            m = P[col].apply(calib)
+            for met in ("bias", "gamma", "brier"):
+                P[f"{t}_{met}"] = m[met]
+                if P[f"{t}_{met}"].notna().any():
+                    rows[f"{t}: {met}"] = dict({c: msd(P.loc[P.condition == c, f"{t}_{met}"]) for c in COND_ORDER},
+                                               test=kruskal_block(P, f"{t}_{met}"))
+        if rows:
+            t14 = pd.DataFrame(rows).T
+            t14.to_csv(out / "T14_metacognition.csv")
+            rep += ["## Metacognitive accuracy (bias: + over-confident, − under-confident; gamma: −1…1, higher = better discrimination; Brier: lower = better)",
+                    t14.to_markdown(), ""]
+        if "post_bias" in P and P.condition.nunique() > 1 and P.post_bias.notna().sum() > 5:
+            P["abs_bias_post"] = P.post_bias.abs(); P["abs_bias_pre"] = P.pre_bias.abs()
+            m = smf.ols("abs_bias_post ~ C(condition) + abs_bias_pre", data=P).fit()
+            import statsmodels.api as sm
+            aov = sm.stats.anova_lm(m, typ=2)
+            rep += [f"ANCOVA |bias| post ~ condition + |bias| pre: F={aov.iloc[0]['F']:.2f}, p={aov.iloc[0]['PR(>F)']:.4f}", ""]
+
+    # -------- mediation: adaptive → immersion / extraneous load → post -------
+    if "immersion" in P and P.condition.nunique() > 1 and len(P) > 20:
+        D = P.dropna(subset=["post_score", "pre_score", "immersion"]).copy()
+        D["X"] = (D.condition == "adaptive").astype(int)
+        meds = [m for m in ("immersion", "CL extraneous") if m in D]
+        D = D.dropna(subset=meds)
+        Dm = D.rename(columns={"CL extraneous": "CL_ext"}); meds = [m.replace("CL extraneous", "CL_ext") for m in meds]
+        rng = np.random.default_rng(1); rows = {}
+        for med in meds:
+            ind = []
+            for _ in range(2000):
+                b = Dm.sample(len(Dm), replace=True, random_state=int(rng.integers(1e9)))
+                a = smf.ols(f"{med} ~ X + pre_score", data=b).fit().params["X"]
+                bb = smf.ols(f"post_score ~ X + {med} + pre_score", data=b).fit().params[med]
+                ind.append(a * bb)
+            lo, hi = np.percentile(ind, [2.5, 97.5])
+            rows[med] = {"indirect a×b": round(float(np.mean(ind)), 3), "95% CI": f"[{lo:.3f}, {hi:.3f}]",
+                         "mediates": "yes" if lo > 0 or hi < 0 else "no"}
+        t15 = pd.DataFrame(rows).T
+        t15.to_csv(out / "T15_mediation.csv")
+        rep += ["## Mediation (adaptive vs others; 2000 bootstrap samples)", t15.to_markdown(), ""]
+
+    # -------- per-station reflection (in-tour confidence) ---------------------
+    if "type" in E and (E.type == "reflect").any():
+        R = E[E.type == "reflect"].copy()
+        R["conf"] = R.payload_d.map(lambda d: d.get("value"))
+        R = R.merge(P[["session_id", "condition"]], on="session_id")
+        rep += ["## In-tour reflection confidence (1–4)",
+                R.groupby("condition").conf.agg(["count", "mean", "std"]).reindex(COND_ORDER).round(2).to_markdown(), ""]
+
     # -------- agent and gamification behaviour --------------------------------
     am = E[E.type == "agent_message"].groupby("session_id").size().rename("agent_messages")
     resp = E[E.type == "agent_response"].copy()
